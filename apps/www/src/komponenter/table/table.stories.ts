@@ -129,6 +129,28 @@ export const EkspanderbareRader: Story = {
   name: 'Ekspanderbare rader',
   parameters: { snippets: examples.expandable },
 }
+
+/** The rows' buttons have ids starting with sak-. The menus' buttons do nothing. */
+const alertClick = (event: Event) => {
+  const button = (event.target as Element).closest('button[id^="sak-"]')
+  if (button) alert(`Rad ${button.textContent?.trim()} ble klikket`)
+}
+
+const withAlert: Story['render'] = (args, context) =>
+  html`<div style="display: contents" @click=${alertClick}>
+    ${renderExample(args, context)}
+  </div>`
+
+export const KlikkbareRader: Story = {
+  name: 'Klikkbare rader',
+  parameters: { snippets: examples.clickableRows },
+  render: withAlert,
+}
+export const KlikkbareRaderMedHandling: Story = {
+  name: 'Klikkbare rader med handling',
+  parameters: { snippets: examples.clickableRowsWithAction },
+  render: withAlert,
+}
 export const Tall: Story = {
   parameters: { snippets: examples.numbers },
 }

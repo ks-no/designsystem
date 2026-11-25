@@ -96,4 +96,35 @@
     + tr:has(> td[colspan]:only-child) {
     display: none;
   }
+
+  /**
+   * Clickable rows: data-clickdelegatefor on the row clicks the button or link
+   * in it. The row is not highlighted while the pointer is over a cell with its
+   * own data-clickdelegatefor, like one around an action button, since a click
+   * there goes to that cell's target instead.
+   */
+  .ds-table > tbody > tr[data-clickdelegatefor] {
+    cursor: pointer;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .ds-table
+      > tbody
+      > tr[data-clickdelegatefor]:hover:not(:has([data-clickdelegatefor]:hover))
+      > :is(th, td) {
+      background: var(--dsc-table-background--hover);
+    }
+
+    /* A cell with its own data-clickdelegatefor, like one around a menu button:
+       the button looks hovered while the pointer is anywhere in the cell. The
+       clickdelegatefor script puts .:click-delegate-hover on the target. */
+    .ds-table
+      > tbody
+      > tr
+      > [data-clickdelegatefor]
+      .ds-button.\:click-delegate-hover {
+      background: var(--dsc-button-background--hover);
+      color: var(--dsc-button-color--hover);
+    }
+  }
 }

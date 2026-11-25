@@ -5,9 +5,19 @@ import type {
 } from '@internal/storybook/snippets'
 
 export const imports: Imports = {
-  angular: `import { Input } from '@ks-digital/designsystem-angular/forms'
+  angular: `import '@ks-digital/designsystem-web'
+import { Button } from '@ks-digital/designsystem-angular/button'
+import { Dropdown } from '@ks-digital/designsystem-angular/dropdown'
+import { Input } from '@ks-digital/designsystem-angular/forms'
 import { Table, TableHeaderCell } from '@ks-digital/designsystem-angular/table'`,
-  react: `import { Input, Table } from '@ks-digital/designsystem-react'`,
+  react: `import {
+  Button,
+  Dropdown,
+  Input,
+  Link,
+  Table,
+  Tooltip,
+} from '@ks-digital/designsystem-react'`,
 }
 
 export const preview: Snippets = {
@@ -491,6 +501,540 @@ export const expandable: HtmlSnippets = {
     </tr>
   </tbody>
 </table>`,
+}
+
+export const clickableRows: Snippets = {
+  html: `<table class="ds-table">
+  <thead>
+    <tr>
+      <th>Saksnummer</th>
+      <th>Søknad</th>
+      <th>Mottatt</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr data-clickdelegatefor="sak-2024-1187">
+      <td>
+        <button class="ds-link" type="button" id="sak-2024-1187">
+          2024/1187
+        </button>
+      </td>
+      <td>Byggesøknad</td>
+      <td>04.03.2024</td>
+      <td>Under behandling</td>
+    </tr>
+    <tr data-clickdelegatefor="sak-2024-1203">
+      <td>
+        <button class="ds-link" type="button" id="sak-2024-1203">
+          2024/1203
+        </button>
+      </td>
+      <td>Barnehageplass</td>
+      <td>05.03.2024</td>
+      <td>Godkjent</td>
+    </tr>
+    <tr data-clickdelegatefor="sak-2024-1240">
+      <td>
+        <button class="ds-link" type="button" id="sak-2024-1240">
+          2024/1240
+        </button>
+      </td>
+      <td>Skjenkebevilling</td>
+      <td>11.03.2024</td>
+      <td>Venter på vedlegg</td>
+    </tr>
+  </tbody>
+</table>`,
+  angular: `<table ksd-table>
+  <thead>
+    <tr>
+      <th>Saksnummer</th>
+      <th>Søknad</th>
+      <th>Mottatt</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr data-clickdelegatefor="sak-2024-1187">
+      <td>
+        <button class="ds-link" type="button" id="sak-2024-1187">
+          2024/1187
+        </button>
+      </td>
+      <td>Byggesøknad</td>
+      <td>04.03.2024</td>
+      <td>Under behandling</td>
+    </tr>
+    <tr data-clickdelegatefor="sak-2024-1203">
+      <td>
+        <button class="ds-link" type="button" id="sak-2024-1203">
+          2024/1203
+        </button>
+      </td>
+      <td>Barnehageplass</td>
+      <td>05.03.2024</td>
+      <td>Godkjent</td>
+    </tr>
+    <tr data-clickdelegatefor="sak-2024-1240">
+      <td>
+        <button class="ds-link" type="button" id="sak-2024-1240">
+          2024/1240
+        </button>
+      </td>
+      <td>Skjenkebevilling</td>
+      <td>11.03.2024</td>
+      <td>Venter på vedlegg</td>
+    </tr>
+  </tbody>
+</table>`,
+  react: `<Table>
+  <Table.Head>
+    <Table.Row>
+      <Table.HeaderCell>Saksnummer</Table.HeaderCell>
+      <Table.HeaderCell>Søknad</Table.HeaderCell>
+      <Table.HeaderCell>Mottatt</Table.HeaderCell>
+      <Table.HeaderCell>Status</Table.HeaderCell>
+    </Table.Row>
+  </Table.Head>
+  <Table.Body>
+    <Table.Row data-clickdelegatefor="sak-2024-1187">
+      <Table.Cell>
+        <Link asChild>
+          <button type="button" id="sak-2024-1187">
+            2024/1187
+          </button>
+        </Link>
+      </Table.Cell>
+      <Table.Cell>Byggesøknad</Table.Cell>
+      <Table.Cell>04.03.2024</Table.Cell>
+      <Table.Cell>Under behandling</Table.Cell>
+    </Table.Row>
+    <Table.Row data-clickdelegatefor="sak-2024-1203">
+      <Table.Cell>
+        <Link asChild>
+          <button type="button" id="sak-2024-1203">
+            2024/1203
+          </button>
+        </Link>
+      </Table.Cell>
+      <Table.Cell>Barnehageplass</Table.Cell>
+      <Table.Cell>05.03.2024</Table.Cell>
+      <Table.Cell>Godkjent</Table.Cell>
+    </Table.Row>
+    <Table.Row data-clickdelegatefor="sak-2024-1240">
+      <Table.Cell>
+        <Link asChild>
+          <button type="button" id="sak-2024-1240">
+            2024/1240
+          </button>
+        </Link>
+      </Table.Cell>
+      <Table.Cell>Skjenkebevilling</Table.Cell>
+      <Table.Cell>11.03.2024</Table.Cell>
+      <Table.Cell>Venter på vedlegg</Table.Cell>
+    </Table.Row>
+  </Table.Body>
+</Table>`,
+}
+
+export const clickableRowsWithAction: Snippets = {
+  html: `<table class="ds-table">
+  <thead>
+    <tr>
+      <th>Saksnummer</th>
+      <th>Søknad</th>
+      <th>Mottatt</th>
+      <th>Status</th>
+      <th>
+        <span class="ds-sr-only">Handlinger</span>
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr data-clickdelegatefor="sak-2024-1187">
+      <td>
+        <button class="ds-link" type="button" id="sak-2024-1187">
+          2024/1187
+        </button>
+      </td>
+      <td>Byggesøknad</td>
+      <td>04.03.2024</td>
+      <td>Under behandling</td>
+      <td data-clickdelegatefor="handlinger-2024-1187">
+        <button
+          class="ds-button"
+          type="button"
+          id="handlinger-2024-1187"
+          data-variant="secondary"
+          data-size="sm"
+          data-icon
+          data-tooltip="Handlinger for sak 2024/1187"
+          popovertarget="handlinger-meny-2024-1187"
+        >
+          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 256 256" fill="currentColor"><path d="M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128ZM128,72a12,12,0,1,0-12-12A12,12,0,0,0,128,72Zm0,112a12,12,0,1,0,12,12A12,12,0,0,0,128,184Z"></path></svg>
+        </button>
+        <div
+          class="ds-dropdown"
+          id="handlinger-meny-2024-1187"
+          popover
+          data-placement="bottom-end"
+        >
+          <ul>
+            <li>
+              <button class="ds-button" type="button" data-variant="tertiary">Tildel saksbehandler</button>
+            </li>
+            <li>
+              <button class="ds-button" type="button" data-variant="tertiary">Send melding</button>
+            </li>
+            <li>
+              <button class="ds-button" type="button" data-variant="tertiary">Arkiver</button>
+            </li>
+          </ul>
+        </div>
+      </td>
+    </tr>
+    <tr data-clickdelegatefor="sak-2024-1203">
+      <td>
+        <button class="ds-link" type="button" id="sak-2024-1203">
+          2024/1203
+        </button>
+      </td>
+      <td>Barnehageplass</td>
+      <td>05.03.2024</td>
+      <td>Godkjent</td>
+      <td data-clickdelegatefor="handlinger-2024-1203">
+        <button
+          class="ds-button"
+          type="button"
+          id="handlinger-2024-1203"
+          data-variant="secondary"
+          data-size="sm"
+          data-icon
+          data-tooltip="Handlinger for sak 2024/1203"
+          popovertarget="handlinger-meny-2024-1203"
+        >
+          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 256 256" fill="currentColor"><path d="M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128ZM128,72a12,12,0,1,0-12-12A12,12,0,0,0,128,72Zm0,112a12,12,0,1,0,12,12A12,12,0,0,0,128,184Z"></path></svg>
+        </button>
+        <div
+          class="ds-dropdown"
+          id="handlinger-meny-2024-1203"
+          popover
+          data-placement="bottom-end"
+        >
+          <ul>
+            <li>
+              <button class="ds-button" type="button" data-variant="tertiary">Tildel saksbehandler</button>
+            </li>
+            <li>
+              <button class="ds-button" type="button" data-variant="tertiary">Send melding</button>
+            </li>
+            <li>
+              <button class="ds-button" type="button" data-variant="tertiary">Arkiver</button>
+            </li>
+          </ul>
+        </div>
+      </td>
+    </tr>
+    <tr data-clickdelegatefor="sak-2024-1240">
+      <td>
+        <button class="ds-link" type="button" id="sak-2024-1240">
+          2024/1240
+        </button>
+      </td>
+      <td>Skjenkebevilling</td>
+      <td>11.03.2024</td>
+      <td>Venter på vedlegg</td>
+      <td data-clickdelegatefor="handlinger-2024-1240">
+        <button
+          class="ds-button"
+          type="button"
+          id="handlinger-2024-1240"
+          data-variant="secondary"
+          data-size="sm"
+          data-icon
+          data-tooltip="Handlinger for sak 2024/1240"
+          popovertarget="handlinger-meny-2024-1240"
+        >
+          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 256 256" fill="currentColor"><path d="M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128ZM128,72a12,12,0,1,0-12-12A12,12,0,0,0,128,72Zm0,112a12,12,0,1,0,12,12A12,12,0,0,0,128,184Z"></path></svg>
+        </button>
+        <div
+          class="ds-dropdown"
+          id="handlinger-meny-2024-1240"
+          popover
+          data-placement="bottom-end"
+        >
+          <ul>
+            <li>
+              <button class="ds-button" type="button" data-variant="tertiary">Tildel saksbehandler</button>
+            </li>
+            <li>
+              <button class="ds-button" type="button" data-variant="tertiary">Send melding</button>
+            </li>
+            <li>
+              <button class="ds-button" type="button" data-variant="tertiary">Arkiver</button>
+            </li>
+          </ul>
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</table>`,
+  angular: `<table ksd-table>
+  <thead>
+    <tr>
+      <th>Saksnummer</th>
+      <th>Søknad</th>
+      <th>Mottatt</th>
+      <th>Status</th>
+      <th>
+        <span class="ds-sr-only">Handlinger</span>
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr data-clickdelegatefor="sak-2024-1187">
+      <td>
+        <button class="ds-link" type="button" id="sak-2024-1187">
+          2024/1187
+        </button>
+      </td>
+      <td>Byggesøknad</td>
+      <td>04.03.2024</td>
+      <td>Under behandling</td>
+      <td data-clickdelegatefor="handlinger-2024-1187">
+        <button
+          ksd-button
+          type="button"
+          id="handlinger-2024-1187"
+          data-variant="secondary"
+          data-size="sm"
+          data-icon
+          data-tooltip="Handlinger for sak 2024/1187"
+          popovertarget="handlinger-meny-2024-1187"
+        >
+          <ng-icon name="phosphorDotsThreeVertical" aria-hidden="true" />
+        </button>
+        <div ksd-dropdown id="handlinger-meny-2024-1187" data-placement="bottom-end">
+          <ul>
+            <li>
+              <button ksd-button type="button" data-variant="tertiary">Tildel saksbehandler</button>
+            </li>
+            <li>
+              <button ksd-button type="button" data-variant="tertiary">Send melding</button>
+            </li>
+            <li>
+              <button ksd-button type="button" data-variant="tertiary">Arkiver</button>
+            </li>
+          </ul>
+        </div>
+      </td>
+    </tr>
+    <tr data-clickdelegatefor="sak-2024-1203">
+      <td>
+        <button class="ds-link" type="button" id="sak-2024-1203">
+          2024/1203
+        </button>
+      </td>
+      <td>Barnehageplass</td>
+      <td>05.03.2024</td>
+      <td>Godkjent</td>
+      <td data-clickdelegatefor="handlinger-2024-1203">
+        <button
+          ksd-button
+          type="button"
+          id="handlinger-2024-1203"
+          data-variant="secondary"
+          data-size="sm"
+          data-icon
+          data-tooltip="Handlinger for sak 2024/1203"
+          popovertarget="handlinger-meny-2024-1203"
+        >
+          <ng-icon name="phosphorDotsThreeVertical" aria-hidden="true" />
+        </button>
+        <div ksd-dropdown id="handlinger-meny-2024-1203" data-placement="bottom-end">
+          <ul>
+            <li>
+              <button ksd-button type="button" data-variant="tertiary">Tildel saksbehandler</button>
+            </li>
+            <li>
+              <button ksd-button type="button" data-variant="tertiary">Send melding</button>
+            </li>
+            <li>
+              <button ksd-button type="button" data-variant="tertiary">Arkiver</button>
+            </li>
+          </ul>
+        </div>
+      </td>
+    </tr>
+    <tr data-clickdelegatefor="sak-2024-1240">
+      <td>
+        <button class="ds-link" type="button" id="sak-2024-1240">
+          2024/1240
+        </button>
+      </td>
+      <td>Skjenkebevilling</td>
+      <td>11.03.2024</td>
+      <td>Venter på vedlegg</td>
+      <td data-clickdelegatefor="handlinger-2024-1240">
+        <button
+          ksd-button
+          type="button"
+          id="handlinger-2024-1240"
+          data-variant="secondary"
+          data-size="sm"
+          data-icon
+          data-tooltip="Handlinger for sak 2024/1240"
+          popovertarget="handlinger-meny-2024-1240"
+        >
+          <ng-icon name="phosphorDotsThreeVertical" aria-hidden="true" />
+        </button>
+        <div ksd-dropdown id="handlinger-meny-2024-1240" data-placement="bottom-end">
+          <ul>
+            <li>
+              <button ksd-button type="button" data-variant="tertiary">Tildel saksbehandler</button>
+            </li>
+            <li>
+              <button ksd-button type="button" data-variant="tertiary">Send melding</button>
+            </li>
+            <li>
+              <button ksd-button type="button" data-variant="tertiary">Arkiver</button>
+            </li>
+          </ul>
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</table>`,
+  react: `<Table>
+  <Table.Head>
+    <Table.Row>
+      <Table.HeaderCell>Saksnummer</Table.HeaderCell>
+      <Table.HeaderCell>Søknad</Table.HeaderCell>
+      <Table.HeaderCell>Mottatt</Table.HeaderCell>
+      <Table.HeaderCell>Status</Table.HeaderCell>
+      <Table.HeaderCell>
+        <span className="ds-sr-only">Handlinger</span>
+      </Table.HeaderCell>
+    </Table.Row>
+  </Table.Head>
+  <Table.Body>
+    <Table.Row data-clickdelegatefor="sak-2024-1187">
+      <Table.Cell>
+        <Link asChild>
+          <button type="button" id="sak-2024-1187">
+            2024/1187
+          </button>
+        </Link>
+      </Table.Cell>
+      <Table.Cell>Byggesøknad</Table.Cell>
+      <Table.Cell>04.03.2024</Table.Cell>
+      <Table.Cell>Under behandling</Table.Cell>
+      <Table.Cell data-clickdelegatefor="handlinger-2024-1187">
+        <Tooltip content="Handlinger for sak 2024/1187">
+          <Button
+            id="handlinger-2024-1187"
+            variant="secondary"
+            data-size="sm"
+            icon
+            popoverTarget="handlinger-meny-2024-1187"
+          >
+            <DotsThreeVertical aria-hidden />
+          </Button>
+        </Tooltip>
+        <Dropdown id="handlinger-meny-2024-1187" placement="bottom-end">
+          <Dropdown.List>
+            <Dropdown.Item>
+              <Dropdown.Button>Tildel saksbehandler</Dropdown.Button>
+            </Dropdown.Item>
+            <Dropdown.Item>
+              <Dropdown.Button>Send melding</Dropdown.Button>
+            </Dropdown.Item>
+            <Dropdown.Item>
+              <Dropdown.Button>Arkiver</Dropdown.Button>
+            </Dropdown.Item>
+          </Dropdown.List>
+        </Dropdown>
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row data-clickdelegatefor="sak-2024-1203">
+      <Table.Cell>
+        <Link asChild>
+          <button type="button" id="sak-2024-1203">
+            2024/1203
+          </button>
+        </Link>
+      </Table.Cell>
+      <Table.Cell>Barnehageplass</Table.Cell>
+      <Table.Cell>05.03.2024</Table.Cell>
+      <Table.Cell>Godkjent</Table.Cell>
+      <Table.Cell data-clickdelegatefor="handlinger-2024-1203">
+        <Tooltip content="Handlinger for sak 2024/1203">
+          <Button
+            id="handlinger-2024-1203"
+            variant="secondary"
+            data-size="sm"
+            icon
+            popoverTarget="handlinger-meny-2024-1203"
+          >
+            <DotsThreeVertical aria-hidden />
+          </Button>
+        </Tooltip>
+        <Dropdown id="handlinger-meny-2024-1203" placement="bottom-end">
+          <Dropdown.List>
+            <Dropdown.Item>
+              <Dropdown.Button>Tildel saksbehandler</Dropdown.Button>
+            </Dropdown.Item>
+            <Dropdown.Item>
+              <Dropdown.Button>Send melding</Dropdown.Button>
+            </Dropdown.Item>
+            <Dropdown.Item>
+              <Dropdown.Button>Arkiver</Dropdown.Button>
+            </Dropdown.Item>
+          </Dropdown.List>
+        </Dropdown>
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row data-clickdelegatefor="sak-2024-1240">
+      <Table.Cell>
+        <Link asChild>
+          <button type="button" id="sak-2024-1240">
+            2024/1240
+          </button>
+        </Link>
+      </Table.Cell>
+      <Table.Cell>Skjenkebevilling</Table.Cell>
+      <Table.Cell>11.03.2024</Table.Cell>
+      <Table.Cell>Venter på vedlegg</Table.Cell>
+      <Table.Cell data-clickdelegatefor="handlinger-2024-1240">
+        <Tooltip content="Handlinger for sak 2024/1240">
+          <Button
+            id="handlinger-2024-1240"
+            variant="secondary"
+            data-size="sm"
+            icon
+            popoverTarget="handlinger-meny-2024-1240"
+          >
+            <DotsThreeVertical aria-hidden />
+          </Button>
+        </Tooltip>
+        <Dropdown id="handlinger-meny-2024-1240" placement="bottom-end">
+          <Dropdown.List>
+            <Dropdown.Item>
+              <Dropdown.Button>Tildel saksbehandler</Dropdown.Button>
+            </Dropdown.Item>
+            <Dropdown.Item>
+              <Dropdown.Button>Send melding</Dropdown.Button>
+            </Dropdown.Item>
+            <Dropdown.Item>
+              <Dropdown.Button>Arkiver</Dropdown.Button>
+            </Dropdown.Item>
+          </Dropdown.List>
+        </Dropdown>
+      </Table.Cell>
+    </Table.Row>
+  </Table.Body>
+</Table>`,
 }
 
 export const numbers: Snippets = {
