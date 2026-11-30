@@ -1,3 +1,17 @@
+## 0.0.1-alpha.83
+
+### 🚀 Features
+
+- **themes:** ksdigital-v2 ([#372](https://github.com/ks-no/designsystem/pull/372))
+
+### 🩹 Fixes
+
+- **web:** add require and default exports for CommonJS consumers ([#413](https://github.com/ks-no/designsystem/pull/413))
+
+### ❤️ Thank You
+
+- stianmorsund
+
 ## 0.0.1-alpha.82
 
 ### 🚀 Features
