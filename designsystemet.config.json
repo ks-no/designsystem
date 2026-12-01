@@ -10,7 +10,6 @@
         "support2": "#ffffff",
         "support3": "#ffffff",
         "support4": "#ffffff",
-        "support5": "#ffffff",
         "neutral": "#1D252D"
       },
       "borderRadius": 8
@@ -22,7 +21,6 @@
         "support2": "#07604F",
         "support3": "#F3DDA2",
         "support4": "#F4ECDF",
-        "support5": "#F1F0EE",
         "neutral": "#1D252D"
       },
       "borderRadius": 8,
@@ -92,35 +90,6 @@
               "light": "#F4ECDF"
             }
           },
-          "support5": {
-            "base-default": {
-              "light": "#00042E"
-            },
-            "base-hover": {
-              "light": "#151940"
-            },
-            "base-active": {
-              "light": "#272A4E"
-            },
-            "base-contrast-subtle": {
-              "light": "#9496A8"
-            },
-            "base-contrast-default": {
-              "light": "#FFFFFF"
-            },
-            "background-tinted": {
-              "light": "#FAFAF9"
-            },
-            "surface-tinted": {
-              "light": "#F4F3F2"
-            },
-            "surface-hover": {
-              "light": "#E9E8E6"
-            },
-            "surface-active": {
-              "light": "#F1F0EE"
-            }
-          },
           "neutral": {
             "background-tinted": {
               "light": "#FAFAF9"
@@ -139,7 +108,6 @@
         "support2": "#ffffff",
         "support3": "#ffffff",
         "support4": "#ffffff",
-        "support5": "#ffffff",
         "neutral": "#1D252D"
       },
       "borderRadius": 8
@@ -151,7 +119,6 @@
         "support2": "#ffffff",
         "support3": "#ffffff",
         "support4": "#ffffff",
-        "support5": "#ffffff",
         "neutral": "#1E2422"
       },
       "borderRadius": 16
@@ -163,7 +130,6 @@
         "support2": "#7529CC",
         "support3": "#ffffff",
         "support4": "#ffffff",
-        "support5": "#ffffff",
         "neutral": "#1D252D"
       },
       "borderRadius": 8
