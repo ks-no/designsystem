@@ -13,18 +13,21 @@ import { kommuner } from './kommuner'
 
 Et kommunevåpen er kommunens visuelle kjennetegn og brukes til å kjenne igjen og skille kommuner fra hverandre. Alle kommunevåpnene er tilgjengelige som bilder.
 
-## Enkeltbilder
-
-Hvert kommunevåpen finnes med kommunenummeret som filnavn. Dette er den vanligste
-måten å vise et kommunevåpen på:
-
-`https://static.fiks.ks.no/img/kommunevaapen/{kommunenummer}.png`
-
-Bruk gjeldende kommunenummer. Du finner alle i listen nederst på siden.
-
 <Canvas of={KommunevaapenStories.Preview} />
 <Controls of={KommunevaapenStories.Preview} />
 <CodeBlock of={KommunevaapenStories.Preview} />
+
+Hvert kommunevåpen finnes med kommunenummeret som filnavn. Dette er den vanligste
+måten å vise et kommunevåpen på.
+
+Vi anbefaler å sette `height` for å bestemme størrelsen, så følger bredden med.
+Du finner alle kommunenumrene i listen nederst på siden. Viser du mange enkeltbilder, for eksempel i en lang liste, kan du legge til `loading="lazy"`.
+Da hentes bare bildene som er synlige på skjermen.
+
+### Om endringer av kommunenummer
+
+Kommunenummer endres når kommuner slås sammen eller deles, sist i 2020 og 2024. Vi prøver å la
+gamle kommunenumre fortsette å virke, så bilder som allerede er i bruk, ikke forsvinner.
 
 ### Tilgjengelighet
 
@@ -51,10 +54,10 @@ Klassene setter bredde og høyde, men ikke `display`. Gi elementet `display: inl
 />
 
 <span
-  class="sprite-kommunevaapen sprite-kommunevaapen-0301"
+  class="sprite-kommunevaapen sprite-kommunevaapen-4601"
   style="display: inline-block"
   role="img"
-  aria-label="Oslos kommunevåpen"
+  aria-label="Bergens kommunevåpen"
 ></span>
 ```
 
