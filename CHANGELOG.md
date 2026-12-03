@@ -1,3 +1,14 @@
+## 0.0.1-alpha.84
+
+### 🩹 Fixes
+
+- **themes:** tweak "ksdigital-v2" ([#411](https://github.com/ks-no/designsystem/pull/411))
+- **themes:** remove support5 ([#415](https://github.com/ks-no/designsystem/pull/415))
+
+### ❤️ Thank You
+
+- stianmorsund
+
 ## 0.0.1-alpha.83
 
 ### 🚀 Features
