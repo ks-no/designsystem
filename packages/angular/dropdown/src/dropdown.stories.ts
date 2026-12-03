@@ -108,7 +108,7 @@ export const Fullmakt: Story = {
     ],
     template: `
       <button ksd-button data-variant="tertiary" type="button" popovertarget="dropdown" aria-label="Ola Normann, Molde kommune">
-        <img alt="" style="width:1.2em; height:auto; margin-right: var(--ds-size-0);" src="https://static.fiks.ks.no/img/kommunevaapen/1502.png" />
+        <img alt="" style="width:1.2em; height:auto; margin-right: var(--ds-size-0);" src="https://static.fiks.ks.no/img/kommunevaapen/1506.png" />
         Ola Normann
         <svg class="icon-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="1em" height="1em"><rect width="256" height="256" fill="none"/><polyline points="208 96 128 176 48 96" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/></svg>
         <svg class="icon-close" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="1em" height="1em"><rect width="256" height="256" fill="none"/><line x1="200" y1="56" x2="56" y2="200" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><line x1="200" y1="200" x2="56" y2="56" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/></svg>

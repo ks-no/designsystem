@@ -5,7 +5,7 @@ import { html } from 'lit'
 import * as examples from './kommunevaapen.examples'
 
 type KommunevaapenArgs = {
-  /** Kommunenummeret, f.eks. `1502` */
+  /** Kommunenummeret, f.eks. `1506` */
   kommunenummer: string
   /** Tom når bildet er pynt, f.eks. ved siden av kommunenavnet */
   alt: string
@@ -25,7 +25,7 @@ type Story = StoryObj<KommunevaapenArgs>
 
 /** The preview follows the Controls; the code below it stays the static example */
 const controls: Story = {
-  args: { kommunenummer: '1502', alt: 'Moldes kommunevåpen' },
+  args: { kommunenummer: '1506', alt: 'Moldes kommunevåpen' },
   argTypes: {
     kommunenummer: { control: 'text' },
     alt: { control: 'text' },
