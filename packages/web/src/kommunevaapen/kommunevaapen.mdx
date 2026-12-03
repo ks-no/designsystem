@@ -44,8 +44,9 @@ kommunevåpnene i én forespørsel. Sprites oppdateres automatisk når et kommun
 
 2. Ta med CSS-filen, og bruk klassen `sprite-kommunevaapen` sammen med `sprite-kommunevaapen-{kommunenummer}` for å vise kommunevåpenet du vil ha.
 
-Klassene setter bredde og høyde, men ikke `display`. Gi elementet `display: inline-block`
-(eller bruk det i flex eller grid), ellers blir det ikke synlig.
+Klassene setter bredde, høyde og `display: inline-grid`, så elementet vises uten mer CSS.
+Vil du ha en annen størrelse, setter du både `width` og `height`. Kommunevåpenet skaleres
+til å passe inni.
 
 ```html
 <link
@@ -55,7 +56,6 @@ Klassene setter bredde og høyde, men ikke `display`. Gi elementet `display: inl
 
 <span
   class="sprite-kommunevaapen sprite-kommunevaapen-4601"
-  style="display: inline-block"
   role="img"
   aria-label="Bergens kommunevåpen"
 ></span>
@@ -102,11 +102,11 @@ Sprites er bakgrunnsbilder, så de har ingen `alt`-tekst.
       calc(-1 * var(--ds-border-width-default)) 0;
     text-align: center;
   }
-  /* Sprite sizes are fixed (most are 120px tall), so shrink them */
+  /* The våpen scales to fit the box: same height for all, wide ones may use the cell's width */
   .ksd-kommunevaapen-grid .sprite-kommunevaapen {
-    display: block;
-    zoom: 0.5;
-    margin-block-end: var(--ds-size-2);
+    width: 100%;
+    height: var(--ds-size-15);
+    margin-block-end: var(--ds-size-1);
   }
   .ksd-kommunevaapen-grid small {
     color: var(--ds-color-neutral-text-subtle);
