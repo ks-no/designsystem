@@ -17,10 +17,28 @@ Et kommunevåpen er kommunens visuelle kjennetegn og brukes til å kjenne igjen 
 <Controls of={KommunevaapenStories.Preview} />
 <CodeBlock of={KommunevaapenStories.Preview} />
 
+Hvert kommunevåpen finnes med kommunenummeret som filnavn. Dette er den vanligste
+måten å vise et kommunevåpen på.
+
+Vi anbefaler å sette `height` for å bestemme størrelsen, så følger bredden med.
+Du finner alle kommunenumrene i listen nederst på siden. Viser du mange enkeltbilder, for eksempel i en lang liste, kan du legge til `loading="lazy"`.
+Da hentes bare bildene som er synlige på skjermen.
+
+### Om endringer av kommunenummer
+
+Kommunenummer endres når kommuner slås sammen eller deles, sist i 2020 og 2024. Vi prøver å la
+gamle kommunenumre fortsette å virke, så bilder som allerede er i bruk, ikke forsvinner.
+
+### Tilgjengelighet
+
+- Står kommunevåpenet alene, beskriver du det i `alt`, som i eksempelet over.
+- Står kommunenavnet ved siden av, og kommunevåpenet bare er pynt, bruker du tom `alt=""`, så
+  skjermlesere hopper over bildet.
+
 ## Sprites
 
-Med sprites laster du inn alle kommunevåpnene i én forespørsel. Sprites oppdateres automatisk
-når et kommunevåpen endres.
+Viser du mange kommunevåpen på samme side, kan du bruke sprites i stedet. Da laster du inn alle
+kommunevåpnene i én forespørsel. Sprites oppdateres automatisk når et kommunevåpen endres.
 
 1. Hent CSS-filen fra CDN: `https://static.fiks.ks.no/img/kommunevaapen/sprites/kommunevaapen.css`
 
@@ -36,10 +54,10 @@ Klassene setter bredde og høyde, men ikke `display`. Gi elementet `display: inl
 />
 
 <span
-  class="sprite-kommunevaapen sprite-kommunevaapen-0301"
+  class="sprite-kommunevaapen sprite-kommunevaapen-4601"
   style="display: inline-block"
   role="img"
-  aria-label="Oslos kommunevåpen"
+  aria-label="Bergens kommunevåpen"
 ></span>
 ```
 
