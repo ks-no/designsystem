@@ -25,7 +25,7 @@ type Story = StoryObj<KommunevaapenArgs>
 
 /** The preview follows the Controls; the code below it stays the static example */
 const controls: Story = {
-  args: { kommunenummer: '1502', alt: '' },
+  args: { kommunenummer: '1502', alt: 'Moldes kommunevåpen' },
   argTypes: {
     kommunenummer: { control: 'text' },
     alt: { control: 'text' },
