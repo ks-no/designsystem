@@ -7,17 +7,6 @@
       "colors": {
         "accent": "#00042E",
         "support1": "#714EEA",
-        "support2": "#ffffff",
-        "support3": "#ffffff",
-        "support4": "#ffffff",
-        "neutral": "#1D252D"
-      },
-      "borderRadius": 8
-    },
-    "ksdigital-v2": {
-      "colors": {
-        "accent": "#00042E",
-        "support1": "#714EEA",
         "support2": "#07604F",
         "support3": "#F3DDA2",
         "support4": "#F4ECDF",
