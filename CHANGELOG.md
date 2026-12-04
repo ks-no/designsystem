@@ -1,3 +1,17 @@
+## 0.0.1-alpha.85
+
+### 🚀 Features
+
+- ⚠️ ksdigital-v2 promoted to ksdigital-theme ([#419](https://github.com/ks-no/designsystem/pull/419))
+
+### ⚠️ Breaking Changes
+
+- ksdigital-v2 promoted to ksdigital-theme ([#419](https://github.com/ks-no/designsystem/pull/419))
+
+### ❤️ Thank You
+
+- stianmorsund
+
 ## 0.0.1-alpha.84
 
 ### 🩹 Fixes
