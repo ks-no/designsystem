@@ -6,6 +6,7 @@
   "tags": [],
   "targets": {
     "storybook": {
+      "dependsOn": ["@ks-digital/designsystem-themes:build", "^build"],
       "options": {
         "port": 4402,
         "config-dir": ".storybook"
