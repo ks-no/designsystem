@@ -23,6 +23,7 @@
  */
 import { globSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { basename, dirname, join, posix, relative } from 'node:path'
+import { storyNameFromExport, toId } from 'storybook/internal/csf'
 import { createServer } from 'vite'
 import type { KsdDocsParameters } from '../storybook/docs-parameters.ts'
 import type { Example, Framework, Imports } from '../storybook/snippets.ts'
@@ -67,15 +68,8 @@ interface Component {
   storybookId: string
 }
 
-/** Storybook's default story name: `IconOnly` → `Icon Only` */
-const nameFromExport = (exportName: string) =>
-  exportName.replace(/([a-zæøå0-9])([A-ZÆØÅ])/g, '$1 $2')
-
-const storybookSlug = (title: string) =>
-  title
-    .toLowerCase()
-    .replace(/[^a-z0-9æøå]+/g, '-')
-    .replace(/^-|-$/g, '')
+/** The id of a title's docs page, as Storybook makes it (`Komponenter/Copy Button` → `komponenter-copy-button--docs`) */
+const docsId = (title: string) => toId(title, 'docs')
 
 async function loadComponents(): Promise<Component[]> {
   // The stories are TypeScript with the docs' path aliases, so load them like Storybook does.
@@ -126,7 +120,7 @@ async function loadComponents(): Promise<Component[]> {
           }
           return {
             exportName,
-            name: s.name ?? nameFromExport(exportName),
+            name: s.name ?? storyNameFromExport(exportName),
             tags: s.tags ?? [],
             parameters: s.parameters ?? {},
           }
@@ -138,7 +132,7 @@ async function loadComponents(): Promise<Component[]> {
         ksd,
         stories,
         file,
-        storybookId: `${storybookSlug(title)}--docs`,
+        storybookId: docsId(title),
       })
     }
     return components
@@ -748,7 +742,7 @@ const storybookIds = new Set([
     const title = /<Meta\s+title="([^"]+)"/.exec(
       readFileSync(join(ROOT, file), 'utf-8'),
     )?.[1]
-    return title ? [`${storybookSlug(title)}--docs`] : []
+    return title ? [docsId(title)] : []
   }),
 ])
 const written = new Set(pages.map((p) => `${SITE}/${p.path}`))
