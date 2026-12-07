@@ -21,7 +21,7 @@ When you follow its docs, replace its packages with ours:
 
 - Never install or import `@digdir/designsystemet-*` directly. Our packages depend on them and pin them to versions that we tested. `@ks-digital/designsystem-web` includes all of `@digdir/designsystemet-web`, so import ours only.
 - Class names and attributes from Designsystemet (`ds-button`, `data-variant`, `data-color` etc.) are unchanged. Our own components use the `ksd-` prefix or their own `data-` attributes.
-- Angular: use one entry point per component, e.g. `import { Button } from '@ks-digital/designsystem-angular/button'`. Many components are attributes on a native element, such as `<button ksd-button>`. The Angular page below shows the selector and the markup for each one.
+- Angular: use one entry point per component, e.g. `import { Button } from '@ks-digital/designsystem-angular/button'`. Many components are attributes/directives on a native element, `<button ksd-button>`. The Angular page below shows the selector and the markup for each one.
 
 ## Use the patterns
 
@@ -38,7 +38,7 @@ Install `@ks-digital/designsystem-themes`, and import `base.css` and one theme:
 @import url('@ks-digital/designsystem-themes/ksdigital.css');
 ```
 
-The available themes are the `.css` files other than `base.css` in the package's `exports` (see its `package.json`). `forvaltning.css` is the same theme as `ksdigital.css`. Tailwind versions end in `.tailwind.css`. All themes use the Inter font, which the application must load. Use only the theme's colours (`data-color`, `--ds-*` tokens), never custom ones.
+The available themes are the `.css` files other than `base.css` in the package's `exports` (see its `package.json`). `forvaltning.css` is the old name for `ksdigital.css` and its the same, so prefer `ksdigital.css`. Tailwind versions end in `.tailwind.css`. All themes use the Inter font, which the application must load. Use only the theme's colours (`data-color`, `--ds-*` tokens), never custom ones.
 
 ## Rules
 
