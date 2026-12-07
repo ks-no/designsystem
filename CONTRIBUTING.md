@@ -71,7 +71,10 @@ from HTML that works without JavaScript, and scripts only add to it.
 Keep the docs for AI assistants in step, since agents in other projects follow them:
 
 - Changed how a Designsystemet component works for us, in a way that affects
-  code? Add or update `ksd.changes` in its stories. `llms.txt` lists them.
+  code? Add or update `ksd.changes` in its stories, and show the change in its
+  `.mdx` with a `<CodeBlock>`. The component then gets its own Markdown page,
+  with code for every framework, and `llms.txt` lists the changes. The build
+  fails if it has no `.mdx`.
 - Changed only how it looks, in the themes CSS (padding, colours …)? Use
   `ksd.styleChanges` instead. It shows under "Opphav" but not in `llms.txt`,
   since code needs nothing different.

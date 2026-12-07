@@ -9,11 +9,12 @@
  *   llms.txt                    apps/www/llms/intro.md + generated link lists
  *   kom-i-gang/*.md             the setup pages in apps/www/src/kom-i-gang (see GUIDES)
  *   design-tokens/temaer.md     from apps/www/src/design-tokens/Temaer.mdx
- *   komponenter/<name>.md       KS' own components (ksd.origin 'ks'), from their .mdx
+ *   komponenter/<name>.md       from the .mdx of KS' own components (ksd.origin 'ks'), and of
+ *                               Designsystemet components KS has changed (ksd.changes)
  *   angular-komponenter.md      Angular code for every component (Designsystemet has no Angular)
  *
- * Designsystemet's own components are not repeated: llms.txt links to designsystemet.no and
- * lists only what KS has changed in ways that affect code (`ksd.changes`, not `styleChanges`).
+ * Unchanged Designsystemet components are not repeated: llms.txt links to designsystemet.no.
+ * Only changes that affect code count (`ksd.changes`, not `styleChanges`).
  *
  * The data comes from the same files as the Storybook docs: `parameters.ksd` and
  * `parameters.snippets` in the stories, and the prose in the .mdx. The build fails on
@@ -21,7 +22,13 @@
  *
  * Usage: node tools/llms/build.mts <out-dir>
  */
-import { globSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import {
+  existsSync,
+  globSync,
+  mkdirSync,
+  readFileSync,
+  writeFileSync,
+} from 'node:fs'
 import { basename, dirname, join, posix, relative } from 'node:path'
 import { storyNameFromExport, toId } from 'storybook/internal/csf'
 import { createServer } from 'vite'
@@ -562,9 +569,12 @@ interface Page {
   language: 'no' | 'en'
 }
 
-/** The first paragraph after the `# Title`, for frontmatter and llms.txt */
+/** The first paragraph between the `# Title` and the first `##`, for frontmatter and llms.txt */
 function firstParagraph(markdown: string): string {
-  const afterTitle = markdown.replace(/^[\s\S]*?^# .*$/m, '')
+  const afterTitle = markdown
+    .replace(/^[\s\S]*?^# .*$/m, '')
+    .replace(/^## [\s\S]*/m, '')
+    .replace(/^```[\s\S]*?^```$/gm, '')
   const paragraph = afterTitle
     .split(/\n\s*\n/)
     .map((p) => p.trim())
@@ -576,10 +586,12 @@ function toPage(
   path: string,
   body: string,
   language: Page['language'] = 'no',
+  fallbackDescription = '',
 ): Page {
   const title = /^# (.+)$/m.exec(body)?.[1]
   if (!title) throw new Error(`${path}: no # heading`)
-  return { path, title, description: firstParagraph(body), body, language }
+  const description = firstParagraph(body) || fallbackDescription
+  return { path, title, description, body, language }
 }
 
 function render(page: Page): string {
@@ -596,18 +608,20 @@ function render(page: Page): string {
   ].join('\n')
 }
 
-function angularPage(components: Component[]): Page {
+function angularPage(
+  components: Component[],
+  componentPages: Map<Component, Page>,
+): Page {
   const sections = components
     .slice()
     .sort((a, b) => a.name.localeCompare(b.name, 'nb'))
     .map((component) => {
       const { ksd } = component
       const lines = [`## ${component.name}`, '']
-      if (ksd.origin === 'ks') {
-        lines.push(
-          `KS component. Docs: ${SITE}/komponenter/${component.slug}.md`,
-        )
-      } else if (ksd.digdir) {
+      const page = componentPages.get(component)
+      if (ksd.origin === 'ks') lines.push(`KS component.`)
+      if (page) lines.push(`Docs: ${SITE}/${page.path}`)
+      if (ksd.origin === 'digdir' && ksd.digdir) {
         lines.push(`Guidelines: ${digdirMd(ksd.digdir)}`)
       }
       if (ksd.origin === 'digdir' && ksd.changes?.length) {
@@ -653,6 +667,9 @@ function angularPage(components: Component[]): Page {
   )
 }
 
+const isChanged = (c: Component) =>
+  c.ksd.origin === 'digdir' && Boolean(c.ksd.changes?.length)
+
 /** The generated part of llms.txt, below the hand-written intro */
 function llmsLinks(
   guides: Page[],
@@ -664,12 +681,13 @@ function llmsLinks(
   const byName = (a: Component, b: Component) =>
     a.name.localeCompare(b.name, 'nb')
 
-  const ours = [...componentPages.entries()].sort(([a], [b]) => byName(a, b))
-  const changed = components
-    .filter((c) => c.ksd.origin === 'digdir' && c.ksd.changes?.length)
+  const ours = components
+    .filter((c) => c.ksd.origin === 'ks')
     .sort(byName)
+    .map((c) => componentPages.get(c) as Page)
+  const changed = components.filter(isChanged).sort(byName)
   const unchanged = components
-    .filter((c) => c.ksd.origin === 'digdir' && !c.ksd.changes?.length)
+    .filter((c) => c.ksd.origin === 'digdir' && !isChanged(c))
     .sort(byName)
 
   return [
@@ -681,19 +699,24 @@ function llmsLinks(
     '',
     'Made by KS Digital. Not in Designsystemet.',
     '',
-    ...ours.map(([, page]) => link(page)),
+    ...ours.map(link),
     '',
     '## Designsystemet components changed by KS',
     '',
-    'Read the docs on designsystemet.no, but follow these KS changes:',
+    'Follow the guidelines on designsystemet.no, but use our page for the code: it has the KS changes, with examples for every framework.',
     '',
-    ...changed.flatMap((c) => [
-      `### ${c.name}`,
-      '',
-      ...(c.ksd.digdir ? [`Docs: ${digdirMd(c.ksd.digdir)}`, ''] : []),
-      ...(c.ksd.changes ?? []).map((change) => `- ${change}`),
-      '',
-    ]),
+    ...changed.flatMap((c) => {
+      const page = componentPages.get(c)
+      return [
+        `### ${c.name}`,
+        '',
+        ...(page ? [`Code: ${SITE}/${page.path}`] : []),
+        ...(c.ksd.digdir ? [`Guidelines: ${digdirMd(c.ksd.digdir)}`] : []),
+        '',
+        ...(c.ksd.changes ?? []).map((change) => `- ${change}`),
+        '',
+      ]
+    }),
     '## Other Designsystemet components',
     '',
     'Use the docs on designsystemet.no as they are, with our packages and themes:',
@@ -720,7 +743,17 @@ const { version } = JSON.parse(
 
 const components = await loadComponents()
 
-const ksComponents = components.filter((c) => c.ksd.origin === 'ks')
+/** KS' own components, and Designsystemet's with code-affecting KS changes, get a page from their .mdx */
+const mdxOf = (c: Component) => c.file.replace(/\.stories\.ts$/, '.mdx')
+const withPage = components.filter((c) => {
+  if (c.ksd.origin !== 'ks' && !isChanged(c)) return false
+  if (!existsSync(join(ROOT, mdxOf(c)))) {
+    throw new Error(
+      `${c.file}: ${c.ksd.origin === 'ks' ? 'KS component' : 'has ksd.changes'}, but no ${basename(mdxOf(c))}`,
+    )
+  }
+  return true
+})
 
 const GUIDES = [
   ['apps/www/src/kom-i-gang/Introduksjon.mdx', 'kom-i-gang/introduksjon.md'],
@@ -741,7 +774,7 @@ const mdPages = new Map<string, string>([
     if (!title) throw new Error(`${file}: no <Meta title="…">`)
     return [docsId(title), path] as [string, string]
   }),
-  ...ksComponents.map(
+  ...withPage.map(
     (c) => [c.storybookId, `komponenter/${c.slug}.md`] as [string, string],
   ),
 ])
@@ -754,19 +787,26 @@ const guides = GUIDES.map(([file, path]) =>
 )
 
 const componentPages = new Map<Component, Page>()
-for (const component of ksComponents) {
-  const file = component.file.replace(/\.stories\.ts$/, '.mdx')
+for (const component of withPage) {
+  const file = mdxOf(component)
   const source = readFileSync(join(ROOT, file), 'utf-8')
   componentPages.set(
     component,
     toPage(
       `komponenter/${component.slug}.md`,
       mdxToMarkdown(source, { file, component, mdPages }),
+      'no',
+      // Designsystemet's component pages often start straight with an example
+      (component.ksd.changes ?? []).join(' '),
     ),
   )
 }
 
-const pages = [...guides, ...componentPages.values(), angularPage(components)]
+const pages = [
+  ...guides,
+  ...componentPages.values(),
+  angularPage(components, componentPages),
+]
 
 const introSource = readFileSync(join(ROOT, 'apps/www/llms/intro.md'), 'utf-8')
 const intro = introSource.replaceAll('{{version}}', version)
