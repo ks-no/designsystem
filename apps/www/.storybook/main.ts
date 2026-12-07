@@ -38,6 +38,8 @@ const config: StorybookConfig = {
     name: '@storybook/web-components-vite',
     options: {},
   },
+  // apps/www/public (logo.svg, llms.txt) needs no entry here: the Vite builder's root is
+  // apps/www, so Vite copies its default publicDir to the site root.
   staticDirs: [
     // Map the local themes directory to a public path
     { from: '../../../packages/themes/dist', to: '/css' },
