@@ -6,7 +6,7 @@ This library provides Angular components for KS Digital, designed to align close
 
 ## For AI assistants
 
-Read `node_modules/@ks-digital/designsystem-themes/dist/llms/llms.txt` before writing UI code with this package. It matches the installed version.
+Before you write UI code with this package, read `node_modules/@ks-digital/designsystem-themes/dist/llms/llms.txt`. It matches the installed version.
 
 ## Installation
 

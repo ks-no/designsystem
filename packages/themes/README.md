@@ -4,7 +4,7 @@ This package provides prebuilt themes for use with Designsystemet at KS Digital.
 
 ## For AI assistants
 
-Read `dist/llms/llms.txt` in this package before writing UI code with the design system. It matches the installed version.
+Before you write UI code with the design system, read `dist/llms/llms.txt` in this package. It matches the installed version.
 
 ## Supported Themes
 

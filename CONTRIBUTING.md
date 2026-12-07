@@ -50,8 +50,10 @@ from HTML that works without JavaScript, and scripts only add to it.
    `apps/web-demo-e2e/src/app.spec.ts`. Generate the snapshots with
    `pnpm e2e:web:update-snapshots` (in Docker, so they match CI) and commit
    them.
-5. **Docs for AI assistants**: set `ksd.origin` in the stories, and give every story shown
-   with `<CodeBlock>` its `parameters.snippets` from `<name>.examples.ts`.
+5. **Docs for AI assistants**: set `ksd.origin` in the stories, and give
+   `parameters.snippets` from `<name>.examples.ts` to every story that is shown in a
+   `<CodeBlock>` or is not tagged `!autodocs`. The Angular page for agents shows all
+   stories without `!autodocs`.
    [`tools/llms/build.mts`](tools/llms/build.mts) turns these and the `.mdx`
    into `llms.txt` and a Markdown page, for AI agents in the projects that use
    us. It ships in the themes package (`dist/llms/`), so it matches the installed
@@ -77,8 +79,9 @@ Keep the docs for AI assistants in step, since agents in other projects follow t
   framework. The docs and the Markdown both use it.
 - Changed packages or setup (a renamed package, a new Designsystemet
   dependency)? Update the hand-written
-  [`apps/www/llms/intro.md`](apps/www/llms/intro.md) too. The list of themes
-  is generated from `packages/themes/package.json`. Unlike the rest of
+  [`apps/www/llms/intro.md`](apps/www/llms/intro.md) too. It does not list the
+  themes: it tells agents to read the `exports` in `packages/themes/package.json`.
+  A new theme still needs a line in `Temaer.mdx`. Unlike the rest of
   the docs, it is in English: it is instructions for agents, and they follow
   English best, with fewer tokens.
 
