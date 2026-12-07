@@ -79,7 +79,8 @@ async function loadComponents(): Promise<Component[]> {
     root: ROOT,
     logLevel: 'error',
     appType: 'custom',
-    server: { middlewareMode: true, hmr: false, ws: false },
+    // No file watcher: this is a one-off build, and Vite would otherwise watch the whole repo
+    server: { middlewareMode: true, hmr: false, ws: false, watch: null },
     optimizeDeps: { noDiscovery: true, include: [] },
     resolve: {
       alias: {
@@ -263,7 +264,8 @@ interface JsxElement {
 /** Reads the JSX element starting at `start` (at its `<`) */
 function readElement(source: string, start: number): JsxElement {
   const tag = /^<([A-Za-z][\w.]*)/.exec(source.slice(start))?.[1]
-  if (!tag) throw new Error(`Not a JSX element: ${source.slice(start, 40)}`)
+  if (!tag)
+    throw new Error(`Not a JSX element: ${source.slice(start, start + 40)}`)
 
   // The opening tag ends at the first `>` outside `{…}`
   let depth = 0
@@ -341,15 +343,22 @@ function parseNotes(attributes: string): Partial<Record<Framework, string>> {
   return notes
 }
 
-/** Docs page links (`/docs/<id>--docs`) → our Markdown where there is one, else Storybook */
-function rewriteLinks(markdown: string, mdPages: Map<string, string>): string {
-  return markdown.replace(
-    /\]\(\/(?:\?path=\/)?docs\/([\w-]+--docs)([^)]*)\)/g,
-    (_, id: string, hash: string) => {
-      const page = mdPages.get(id)
-      return `](${page ? `${SITE}/${page}` : `${SITE}/?path=/docs/${id}`}${hash})`
-    },
-  )
+/**
+ * Docs page links (`/docs/<id>--docs`) → our Markdown where there is one, else Storybook.
+ * Other root-relative links lead nowhere in the copy in node_modules, so they fail.
+ */
+function rewriteLinks(
+  markdown: string,
+  mdPages: Map<string, string>,
+  fail: (message: string) => never,
+): string {
+  return markdown.replace(/\]\(\/([^)]*)\)/g, (link, target: string) => {
+    const docs = /^(?:\?path=\/)?docs\/([\w-]+--docs)(.*)$/.exec(target)
+    if (!docs) return fail(`root-relative link that isn't a docs page: ${link}`)
+    const [, id, hash] = docs
+    const page = mdPages.get(id)
+    return `](${page ? `${SITE}/${page}` : `${SITE}/?path=/docs/${id}`}${hash})`
+  })
 }
 
 interface MdxContext {
@@ -360,14 +369,18 @@ interface MdxContext {
 
 function mdxToMarkdown(source: string, context: MdxContext): string {
   const { component, file } = context
-  const fail = (message: string): never => {
+  // A declaration, not an arrow: TypeScript narrows only after calls to declared functions
+  function fail(message: string): never {
     throw new Error(`${file}: ${message}`)
   }
+  const pageComponent = (block: string): Component =>
+    component ?? fail(`<${block}> outside a component page`)
   const findStory = (attributes: string): Story => {
     const ref = storyRef(attributes)
     if (!ref) fail(`no of={Stories.Name} in ${attributes}`)
-    if (!component) fail('docs block outside a component page')
-    const story = component?.stories.find((s) => s.exportName === ref)
+    const story = pageComponent('CodeBlock').stories.find(
+      (s) => s.exportName === ref,
+    )
     return story ?? fail(`no story "${ref}"`)
   }
 
@@ -387,13 +400,16 @@ function mdxToMarkdown(source: string, context: MdxContext): string {
       continue
     }
 
+    // MDX exports are code, with no Markdown to give
+    if (/^export\s/.test(line)) fail(`export in an .mdx page: ${line}`)
+
     // ES imports at the top level (single or multi-line)
     if (/^import\s/.test(line)) {
       const end = /from\s+['"][^'"]+['"];?|^import\s+['"][^'"]+['"];?/m.exec(
         source.slice(i),
       )
       if (!end) fail(`unterminated import: ${line}`)
-      i = source.indexOf('\n', i + (end?.index ?? 0) + (end?.[0].length ?? 0))
+      i = source.indexOf('\n', i + end.index + end[0].length)
       i = i === -1 ? source.length : i + 1
       continue
     }
@@ -403,11 +419,19 @@ function mdxToMarkdown(source: string, context: MdxContext): string {
       const end = source.indexOf('*/}', i)
       if (end === -1) fail('unclosed {/* comment */}')
       i = source.indexOf('\n', end)
+      const rest = source.slice(end + 3, i === -1 ? undefined : i)
+      if (rest.trim())
+        fail(`text after {/* comment */} on the same line: ${rest}`)
       i = i === -1 ? source.length : i + 1
       continue
     }
 
     if (!/^\s*<[A-Za-z]/.test(line)) {
+      // In MDX, `{` and a capitalised tag in the text are code, so they can't pass through
+      const text = line.replace(/`[^`]*`/g, '')
+      if (/(?<!\\)(?:<[A-Z]|<>|\{)/.test(text)) {
+        fail(`JSX or an expression in the text: ${line.trim()}`)
+      }
       out.push(line)
       i = next
       continue
@@ -415,7 +439,11 @@ function mdxToMarkdown(source: string, context: MdxContext): string {
 
     const start = i + line.indexOf('<')
     const element = readElement(source, start)
-    const after = source.slice(element.end, source.indexOf('\n', element.end))
+    const elementLineEnd = source.indexOf('\n', element.end)
+    const after = source.slice(
+      element.end,
+      elementLineEnd === -1 ? undefined : elementLineEnd,
+    )
     if (after.trim()) fail(`text after <${element.tag}> on the same line`)
 
     // Left out: Storybook blocks with no content for an agent, and styles for the page itself
@@ -430,7 +458,7 @@ function mdxToMarkdown(source: string, context: MdxContext): string {
       case 'CodeBlock': {
         const story = findStory(element.attributes)
         out.push(
-          codeBlock(component as Component, story, {
+          codeBlock(pageComponent('CodeBlock'), story, {
             hideImports: /\bhideImports\b/.test(element.attributes),
             notes: parseNotes(element.attributes),
           }),
@@ -438,37 +466,45 @@ function mdxToMarkdown(source: string, context: MdxContext): string {
         break
       }
       case 'AngularApi':
-        out.push(angularApiTable((component as Component).ksd))
+        out.push(angularApiTable(pageComponent('AngularApi').ksd))
         break
       case 'ComponentOrigin':
-        out.push(
-          originSection(
-            component ?? fail('ComponentOrigin outside a component'),
-          ),
-        )
+        out.push(originSection(pageComponent('ComponentOrigin')))
         break
       default: {
         // Anything not handled above must be one of these two, so new blocks can't vanish
         // from the Markdown unnoticed.
         if (/^[a-z]/.test(element.tag)) {
           const inner = source.slice(start, element.end)
-          // Rendered from data (e.g. `list.map(…)`): can't be static, so link to the page
-          if (/\{\s*\w+\.map\(/.test(inner)) {
+          // Rendered from data (e.g. `list.map(…)`): can't be static, so link to the page.
+          // Only when the list is all the element holds, so no text next to it is lost.
+          const mapStart = inner.search(/\{\s*\w+\.map\(/)
+          if (mapStart !== -1) {
+            let depth = 0
+            let mapEnd = mapStart
+            for (; mapEnd < inner.length; mapEnd++) {
+              if (inner[mapEnd] === '{') depth++
+              else if (inner[mapEnd] === '}' && --depth === 0) break
+            }
+            const rest = inner.slice(0, mapStart) + inner.slice(mapEnd + 1)
+            if (rest.replace(/<[^>]*>/g, '').trim()) {
+              fail(`text next to a .map() list in <${element.tag}>`)
+            }
             const page = component
               ? `${SITE}/?path=/docs/${component.storybookId}`
               : SITE
             out.push(`See the list at ${page}`)
             break
           }
-          // Decorative HTML with no text (e.g. an icon link) is left out
-          const text = inner.replace(/<[^>]*>/g, '').replace(/\{[^}]*\}/g, '')
+          // Decorative HTML with no text (e.g. an icon link) is left out. Text from an
+          // expression (`{label}`) counts as text, so it fails below instead of vanishing.
+          const text = inner.replace(/<[^>]*>/g, '')
           if (!text.trim()) break
         }
         fail(`unknown JSX <${element.tag}>: add it to tools/llms/build.mts`)
       }
     }
-    i = source.indexOf('\n', element.end)
-    i = i === -1 ? source.length : i + 1
+    i = elementLineEnd === -1 ? source.length : elementLineEnd + 1
   }
 
   return rewriteLinks(
@@ -477,6 +513,7 @@ function mdxToMarkdown(source: string, context: MdxContext): string {
       .replace(/\n{3,}/g, '\n\n')
       .trim(),
     context.mdPages,
+    fail,
   )
 }
 
@@ -693,13 +730,17 @@ const GUIDES = [
   ['apps/www/src/design-tokens/Temaer.mdx', 'design-tokens/temaer.md'],
 ] as const
 
+/** The title in an .mdx page's own `<Meta title="…">` */
+const metaTitle = (source: string) =>
+  /<Meta\s+title="([^"]+)"/.exec(source)?.[1]
+
 // Storybook docs id → our Markdown page, so links between pages stay in Markdown
 const mdPages = new Map<string, string>([
-  ['kom-i-gang-introduksjon--docs', 'kom-i-gang/introduksjon.md'],
-  ['kom-i-gang-web--docs', 'kom-i-gang/web.md'],
-  ['kom-i-gang-angular--docs', 'kom-i-gang/angular.md'],
-  ['kom-i-gang-react--docs', 'kom-i-gang/react.md'],
-  ['design-tokens-temaer--docs', 'design-tokens/temaer.md'],
+  ...GUIDES.map(([file, path]) => {
+    const title = metaTitle(readFileSync(join(ROOT, file), 'utf-8'))
+    if (!title) throw new Error(`${file}: no <Meta title="…">`)
+    return [docsId(title), path] as [string, string]
+  }),
   ...ksComponents.map(
     (c) => [c.storybookId, `komponenter/${c.slug}.md`] as [string, string],
   ),
@@ -739,9 +780,7 @@ const llms = `${intro.trim()}\n\n${llmsLinks(guides, componentPages, components)
 const storybookIds = new Set([
   ...components.map((c) => c.storybookId),
   ...globSync('apps/www/src/**/*.mdx', { cwd: ROOT }).flatMap((file) => {
-    const title = /<Meta\s+title="([^"]+)"/.exec(
-      readFileSync(join(ROOT, file), 'utf-8'),
-    )?.[1]
+    const title = metaTitle(readFileSync(join(ROOT, file), 'utf-8'))
     return title ? [docsId(title)] : []
   }),
 ])
