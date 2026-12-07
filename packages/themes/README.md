@@ -2,6 +2,10 @@
 
 This package provides prebuilt themes for use with Designsystemet at KS Digital. Themes are created using the [Theme Builder from Designsystemet](https://theme.designsystemet.no/)
 
+## For AI assistants
+
+Read `dist/llms/llms.txt` in this package before writing UI code with the design system. It matches the installed version.
+
 ## Supported Themes
 
 The following themes are officially supported:

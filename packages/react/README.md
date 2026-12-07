@@ -2,7 +2,11 @@
 
 This library provides React components for KS Digital, designed to align closely with the components from [Designsystemet.no](https://www.designsystemet.no/komponenter).
 
-## Installation (WIP)
+## For AI assistants
+
+Read `node_modules/@ks-digital/designsystem-themes/dist/llms/llms.txt` before writing UI code with this package. It matches the installed version.
+
+## Installation
 
 Install the required packages using your preferred package manager:
 

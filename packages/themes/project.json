@@ -4,5 +4,17 @@
   "sourceRoot": "packages/themes/src",
   "projectType": "library",
   "tags": [],
-  "targets": {}
+  "targets": {
+    "build": {
+      "inputs": [
+        "default",
+        "{workspaceRoot}/tools/llms/**/*",
+        "{workspaceRoot}/tools/storybook/**/*",
+        "{workspaceRoot}/apps/www/llms/**/*",
+        "{workspaceRoot}/apps/www/src/**/*",
+        "{workspaceRoot}/apps/www/.storybook/**/*",
+        "{workspaceRoot}/packages/web/src/**/*"
+      ]
+    }
+  }
 }

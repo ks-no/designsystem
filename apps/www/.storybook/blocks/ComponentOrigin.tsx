@@ -11,7 +11,8 @@ interface Props {
 /** "Opphav": where the component comes from, and what KS has changed */
 export function ComponentOrigin({ of }: Props) {
   const ksd = useKsdParameters(of)
-  const changes = ksd.changes ?? []
+  // Readers see every change; llms.txt only those that affect code
+  const changes = [...(ksd.changes ?? []), ...(ksd.styleChanges ?? [])]
 
   return (
     <>

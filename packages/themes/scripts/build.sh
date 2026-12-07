@@ -19,3 +19,6 @@ cp -a src/themes/. dist/themes/
 
 # Copy types
 cp src/types.d.ts dist/types.d.ts
+
+# Docs for AI agents, versioned with the package (see tools/llms/build.mts)
+node ../../tools/llms/build.mts dist/llms

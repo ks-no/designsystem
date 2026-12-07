@@ -101,7 +101,7 @@ const preview: Preview = {
         method: 'alphabetical',
         order: [
           'Kom i gang',
-          ['Introduksjon', 'Web', 'Angular', 'React'],
+          ['Introduksjon', 'Web', 'Angular', 'React', 'KI-assistenter'],
           'Design tokens',
           ['Temaer', 'Alle tokens'],
           'Komponenter',
