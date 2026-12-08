@@ -1,0 +1,22 @@
+# KS Digital designsystem
+
+> KS Digital's design system builds on Designsystemet from Digdir (designsystemet.no). It adds KS themes, its own components and an Angular package.
+
+The instructions for AI assistants ship with the npm package, so they always match the version that a project has installed. This file tells you only where to find them.
+
+## In a project that uses the design system
+
+Before you write UI code, read `node_modules/@ks-digital/designsystem-themes/dist/llms/llms.txt`.
+
+## Setting up a new project
+
+Install the themes package, plus the package for the project's framework:
+
+- `@ks-digital/designsystem-themes`: always. Themes and base styles.
+- `@ks-digital/designsystem-react`: React.
+- `@ks-digital/designsystem-angular`: Angular.
+- `@ks-digital/designsystem-web`: plain HTML or any other framework, and KS Digital's own components alongside React or Angular.
+
+Never install `@digdir/designsystemet-*` directly. Our packages depend on them and pin them to versions that we tested.
+
+Then, before you write UI code, read `node_modules/@ks-digital/designsystem-themes/dist/llms/llms.txt`.

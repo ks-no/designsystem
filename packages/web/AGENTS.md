@@ -42,5 +42,7 @@ next one.
 - [ ] The `.mdx` says what users get without JS
 - [ ] A visual snapshot in `apps/web-demo-e2e` covers each state (see
       `CONTRIBUTING.md`)
+- [ ] `ksd.origin: 'ks'` and `parameters.snippets` are set, so the component
+      gets a page in `llms.txt` (see `CONTRIBUTING.md`)
 
 `src/copy-button/` is the reference implementation.

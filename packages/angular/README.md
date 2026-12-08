@@ -4,6 +4,10 @@
 
 This library provides Angular components for KS Digital, designed to align closely with the components from [Designsystemet.no](https://www.designsystemet.no/komponenter).
 
+## For AI assistants
+
+Before you write UI code with this package, read `node_modules/@ks-digital/designsystem-themes/dist/llms/llms.txt`. It matches the installed version.
+
 ## Installation
 
 Install the required packages using your preferred package manager:

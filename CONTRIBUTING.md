@@ -50,8 +50,43 @@ from HTML that works without JavaScript, and scripts only add to it.
    `apps/web-demo-e2e/src/app.spec.ts`. Generate the snapshots with
    `pnpm e2e:web:update-snapshots` (in Docker, so they match CI) and commit
    them.
+5. **Docs for AI assistants**: set `ksd.origin` in the stories, and give
+   `parameters.snippets` from `<name>.examples.ts` to every story that is shown in a
+   `<CodeBlock>` or is not tagged `!autodocs`. The Angular page for agents shows all
+   stories without `!autodocs`.
+   [`tools/llms/build.mts`](tools/llms/build.mts) turns these and the `.mdx`
+   into `llms.txt` and a Markdown page, for AI agents in the projects that use
+   us. It ships in the themes package (`dist/llms/`), so it matches the installed
+   version. The docs site only has a short, hand-written
+   [`apps/www/public/llms.txt`](apps/www/public/llms.txt) that points to it.
+   The build fails on JSX it can't convert or a missing snippet. Check the
+   output with
+   `pnpm nx run @ks-digital/designsystem-themes:build` (in
+   `packages/themes/dist/llms`).
 
 `packages/web/src/copy-button/` has all of the above.
+
+## Changing a component
+
+Keep the docs for AI assistants in step, since agents in other projects follow them:
+
+- Changed how a Designsystemet component works for us, in a way that affects
+  code? Add or update `ksd.changes` in its stories, and show the change in its
+  `.mdx` with a `<CodeBlock>`. The component then gets its own Markdown page,
+  with code for every framework, and `llms.txt` lists the changes. The build
+  fails if it has no `.mdx`.
+- Changed only how it looks, in the themes CSS (padding, colours …)? Use
+  `ksd.styleChanges` instead. It shows under "Opphav" but not in `llms.txt`,
+  since code needs nothing different.
+- Changed an API, selector or import? Update `<name>.examples.ts` in every
+  framework. The docs and the Markdown both use it.
+- Changed packages or setup (a renamed package, a new Designsystemet
+  dependency)? Update the hand-written
+  [`apps/www/llms/intro.md`](apps/www/llms/intro.md) too. It does not list the
+  themes: it tells agents to read the `exports` in `packages/themes/package.json`.
+  A new theme still needs a line in `Temaer.mdx`. Unlike the rest of
+  the docs, it is in English: it is instructions for agents, and they follow
+  English best, with fewer tokens.
 
 ## Commits and pull requests
 
