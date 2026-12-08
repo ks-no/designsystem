@@ -1,3 +1,16 @@
+## 0.0.1-alpha.86
+
+### 🚀 Features
+
+- add instructions for AI-assistants ([#424](https://github.com/ks-no/designsystem/pull/424))
+- **themes:** add hjelpemiddel theme ([#429](https://github.com/ks-no/designsystem/pull/429))
+
+### ❤️ Thank You
+
+- Alida Hjelljord @Gilgard
+- Sindre Eik de Lange
+- stianmorsund
+
 ## 0.0.1-alpha.85
 
 ### 🚀 Features
