@@ -24,7 +24,9 @@
     "./minkommune.css": "./dist/themes/minkommune.css",
     "./minkommune.tailwind.css": "./dist/themes/minkommune.tailwind.css",
     "./tilskudd.css": "./dist/themes/tilskudd.css",
-    "./tilskudd.tailwind.css": "./dist/themes/tilskudd.tailwind.css"
+    "./tilskudd.tailwind.css": "./dist/themes/tilskudd.tailwind.css",
+    "./hjelpemiddel.css": "./dist/themes/hjelpemiddel.css",
+    "./hjelpemiddel.tailwind.css": "./dist/themes/hjelpemiddel.tailwind.css"
   },
   "files": [
     "./dist"

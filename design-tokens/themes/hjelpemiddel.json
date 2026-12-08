@@ -1,0 +1,732 @@
+{
+  "color": {
+    "accent": {
+      "1": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.accent.1}"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.accent.2}"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.accent.3}"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.accent.4}"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.accent.5}"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.accent.6}"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.accent.7}"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.accent.8}"
+      },
+      "9": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.accent.9}"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.accent.10}"
+      },
+      "11": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.accent.11}"
+      },
+      "12": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.accent.12}"
+      },
+      "13": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.accent.13}"
+      },
+      "14": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.accent.14}"
+      },
+      "15": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.accent.15}"
+      },
+      "16": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.accent.16}"
+      }
+    },
+    "support1": {
+      "1": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support1.1}"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support1.2}"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support1.3}"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support1.4}"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support1.5}"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support1.6}"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support1.7}"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support1.8}"
+      },
+      "9": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support1.9}"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support1.10}"
+      },
+      "11": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support1.11}"
+      },
+      "12": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support1.12}"
+      },
+      "13": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support1.13}"
+      },
+      "14": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support1.14}"
+      },
+      "15": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support1.15}"
+      },
+      "16": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support1.16}"
+      }
+    },
+    "support2": {
+      "1": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support2.1}"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support2.2}"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support2.3}"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support2.4}"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support2.5}"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support2.6}"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support2.7}"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support2.8}"
+      },
+      "9": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support2.9}"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support2.10}"
+      },
+      "11": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support2.11}"
+      },
+      "12": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support2.12}"
+      },
+      "13": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support2.13}"
+      },
+      "14": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support2.14}"
+      },
+      "15": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support2.15}"
+      },
+      "16": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support2.16}"
+      }
+    },
+    "support3": {
+      "1": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support3.1}"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support3.2}"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support3.3}"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support3.4}"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support3.5}"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support3.6}"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support3.7}"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support3.8}"
+      },
+      "9": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support3.9}"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support3.10}"
+      },
+      "11": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support3.11}"
+      },
+      "12": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support3.12}"
+      },
+      "13": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support3.13}"
+      },
+      "14": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support3.14}"
+      },
+      "15": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support3.15}"
+      },
+      "16": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support3.16}"
+      }
+    },
+    "support4": {
+      "1": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support4.1}"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support4.2}"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support4.3}"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support4.4}"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support4.5}"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support4.6}"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support4.7}"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support4.8}"
+      },
+      "9": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support4.9}"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support4.10}"
+      },
+      "11": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support4.11}"
+      },
+      "12": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support4.12}"
+      },
+      "13": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support4.13}"
+      },
+      "14": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support4.14}"
+      },
+      "15": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support4.15}"
+      },
+      "16": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.support4.16}"
+      }
+    },
+    "neutral": {
+      "1": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.neutral.1}"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.neutral.2}"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.neutral.3}"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.neutral.4}"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.neutral.5}"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.neutral.6}"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.neutral.7}"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.neutral.8}"
+      },
+      "9": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.neutral.9}"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.neutral.10}"
+      },
+      "11": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.neutral.11}"
+      },
+      "12": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.neutral.12}"
+      },
+      "13": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.neutral.13}"
+      },
+      "14": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.neutral.14}"
+      },
+      "15": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.neutral.15}"
+      },
+      "16": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.neutral.16}"
+      }
+    },
+    "info": {
+      "1": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.info.1}"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.info.2}"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.info.3}"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.info.4}"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.info.5}"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.info.6}"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.info.7}"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.info.8}"
+      },
+      "9": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.info.9}"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.info.10}"
+      },
+      "11": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.info.11}"
+      },
+      "12": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.info.12}"
+      },
+      "13": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.info.13}"
+      },
+      "14": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.info.14}"
+      },
+      "15": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.info.15}"
+      },
+      "16": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.info.16}"
+      }
+    },
+    "success": {
+      "1": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.success.1}"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.success.2}"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.success.3}"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.success.4}"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.success.5}"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.success.6}"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.success.7}"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.success.8}"
+      },
+      "9": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.success.9}"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.success.10}"
+      },
+      "11": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.success.11}"
+      },
+      "12": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.success.12}"
+      },
+      "13": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.success.13}"
+      },
+      "14": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.success.14}"
+      },
+      "15": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.success.15}"
+      },
+      "16": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.success.16}"
+      }
+    },
+    "warning": {
+      "1": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.warning.1}"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.warning.2}"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.warning.3}"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.warning.4}"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.warning.5}"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.warning.6}"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.warning.7}"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.warning.8}"
+      },
+      "9": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.warning.9}"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.warning.10}"
+      },
+      "11": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.warning.11}"
+      },
+      "12": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.warning.12}"
+      },
+      "13": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.warning.13}"
+      },
+      "14": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.warning.14}"
+      },
+      "15": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.warning.15}"
+      },
+      "16": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.warning.16}"
+      }
+    },
+    "danger": {
+      "1": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.danger.1}"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.danger.2}"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.danger.3}"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.danger.4}"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.danger.5}"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.danger.6}"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.danger.7}"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.danger.8}"
+      },
+      "9": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.danger.9}"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.danger.10}"
+      },
+      "11": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.danger.11}"
+      },
+      "12": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.danger.12}"
+      },
+      "13": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.danger.13}"
+      },
+      "14": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.danger.14}"
+      },
+      "15": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.danger.15}"
+      },
+      "16": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.danger.16}"
+      }
+    },
+    "link": {
+      "visited": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.link.visited}"
+      }
+    },
+    "focus": {
+      "inner-color": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.focus.inner}"
+      },
+      "outer-color": {
+        "$type": "color",
+        "$value": "{hjelpemiddel.focus.outer}"
+      }
+    }
+  },
+  "font-family": {
+    "$type": "fontFamilies",
+    "$value": "{hjelpemiddel.font-family}"
+  },
+  "font-weight": {
+    "medium": {
+      "$type": "fontWeights",
+      "$value": "{hjelpemiddel.font-weight.medium}"
+    },
+    "semibold": {
+      "$type": "fontWeights",
+      "$value": "{hjelpemiddel.font-weight.semibold}"
+    },
+    "regular": {
+      "$type": "fontWeights",
+      "$value": "{hjelpemiddel.font-weight.regular}"
+    }
+  },
+  "border-radius": {
+    "1": {
+      "$type": "dimension",
+      "$value": "min({border-radius.base}*0.5,{border-radius.scale})"
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": "min({border-radius.base},{border-radius.scale}*2)"
+    },
+    "3": {
+      "$type": "dimension",
+      "$value": "min({border-radius.base}*2,{border-radius.scale}*5)"
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": "min({border-radius.base}*3,{border-radius.scale}*7)"
+    },
+    "5": {
+      "$type": "dimension",
+      "$value": "{border-radius.base}"
+    },
+    "6": {
+      "$type": "dimension",
+      "$value": "9999"
+    },
+    "base": {
+      "$type": "dimension",
+      "$value": "8"
+    },
+    "scale": {
+      "$type": "dimension",
+      "$value": "4"
+    }
+  }
+}

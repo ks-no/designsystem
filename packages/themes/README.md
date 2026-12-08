@@ -14,6 +14,7 @@ The following themes are officially supported:
 - **KSDigital**
 - **Minkommune**
 - **Tilskudd**
+- **Hjelpemiddel**
 
 Additionally, a base style is provided and should be applied first. We aim to keep this base style as minimal as possible.
 

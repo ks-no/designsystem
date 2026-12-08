@@ -122,6 +122,38 @@
         "neutral": "#1D252D"
       },
       "borderRadius": 8
+    },
+    "hjelpemiddel": {
+      "colors": {
+        "accent": "#2A6D80",
+        "support1": "#ffffff",
+        "support2": "#ffffff",
+        "support3": "#ffffff",
+        "support4": "#ffffff",
+        "neutral": "#1A1A1A"
+      },
+      "borderRadius": 8,
+      "overrides": {
+        "severity": {
+          "info": "#186FD6",
+          "success": "#55821A",
+          "warning": "#E69318",
+          "danger": "#B83232"
+        },
+        "colors": {
+          "neutral": {
+            "border-subtle": {
+              "light": "#eaeaea"
+            },
+            "surface-tinted": {
+              "light": "#fafafa"
+            },
+            "border-default": {
+              "light": "#a9a9a9"
+            }
+          }
+        }
+      }
     }
   }
 }
