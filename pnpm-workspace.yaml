@@ -78,11 +78,11 @@ catalogs:
     react: '>=18.3.1'
     react-dom: '>=18.3.1'
   storybook:
-    '@storybook/addon-docs': '10.6.2'
-    '@storybook/angular': '10.6.3'
-    '@storybook/html-vite': '10.6.3'
-    '@storybook/web-components': '10.6.2'
-    '@storybook/web-components-vite': '10.6.2'
+    '@storybook/addon-docs': '11.0.2'
+    '@storybook/angular': '11.0.2'
+    '@storybook/html-vite': '11.0.2'
+    '@storybook/web-components': '11.0.2'
+    '@storybook/web-components-vite': '11.0.2'
     storybook: '10.6.3'
   testing-library:
     '@testing-library/angular': '^17.4.0'
