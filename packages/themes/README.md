@@ -75,7 +75,8 @@ import '@ks-digital/designsystem-themes/ledsagerbevis.css'
 2. Create design tokens for theme `pnpm run themes:create-tokens`
 3. Apply KS custom token aliases to the generated token sources `pnpm run themes:apply-custom-tokens:tokens`
 4. Build themes `pnpm run themes:build`.
-   This also applies KS custom token aliases to the generated theme outputs via `themes:apply-custom-tokens:outputs`.
+   This builds CSS, Tailwind v4 theme files and type declarations from the tokens, as set in `designsystemet.build.config.json`.
+   It also applies KS custom token aliases to the generated theme outputs via `themes:apply-custom-tokens:outputs`.
 5. Add theme `exports`-field in `packages/themes/package.json`
 6. Add theme to Storybook `tools/storybook/themes.ts`
 7. Add theme to docs `apps/www/src/Temaer.mdx`

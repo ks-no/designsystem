@@ -162,9 +162,6 @@ const collectCssFiles = async (directory, filter) => {
   }
 }
 
-const collectTailwindFiles = (directory) =>
-  collectCssFiles(directory, (name) => name.endsWith('.tailwind.css'))
-
 const collectThemeCssFiles = (directory) =>
   collectCssFiles(
     directory,
@@ -222,68 +219,6 @@ const applyThemeAliases = (content) => {
   return { changed: true, content: nextLines.join('\n') }
 }
 
-const applyTailwindAliases = (content) => {
-  const lines = content.split('\n')
-  const startIndex = lines.findIndex((line) => line.trim() === '[data-color] {')
-
-  if (startIndex === -1) {
-    return { changed: false, content }
-  }
-
-  let endIndex = startIndex + 1
-
-  while (endIndex < lines.length && lines[endIndex].trim() !== '}') {
-    endIndex += 1
-  }
-
-  if (endIndex >= lines.length) {
-    return { changed: false, content }
-  }
-
-  const blockLines = lines.slice(startIndex, endIndex + 1)
-  let changed = false
-
-  for (const [sourceKey, aliasKeys] of Object.entries(aliasMap)) {
-    const sourceLinePattern = new RegExp(
-      `^(\\s*)--color-${sourceKey}: var\\(--ds-color-${sourceKey}\\);$`,
-    )
-    const sourceLineIndex = blockLines.findIndex((line) =>
-      sourceLinePattern.test(line),
-    )
-
-    if (sourceLineIndex === -1) {
-      continue
-    }
-
-    const sourceLine = blockLines[sourceLineIndex]
-    const indentation = sourceLine.match(sourceLinePattern)?.[1] ?? ''
-
-    for (const aliasKey of aliasKeys) {
-      const aliasLine = `${indentation}--color-${aliasKey}: var(--ds-color-${aliasKey});`
-
-      if (blockLines.includes(aliasLine)) {
-        continue
-      }
-
-      blockLines.splice(sourceLineIndex + 1, 0, aliasLine)
-      changed = true
-    }
-  }
-
-  if (!changed) {
-    return { changed: false, content }
-  }
-
-  return {
-    changed: true,
-    content: [
-      ...lines.slice(0, startIndex),
-      ...blockLines,
-      ...lines.slice(endIndex + 1),
-    ].join('\n'),
-  }
-}
-
 const applyTokenAliases = async () => {
   const jsonFiles = await collectJsonFiles(semanticTokensDir)
   let updatedFiles = 0
@@ -336,11 +271,6 @@ const patchCssFiles = async (files, patchFn, label) => {
 }
 
 const patchBuildOutputs = async () => {
-  await patchCssFiles(
-    await collectTailwindFiles(themesDir),
-    applyTailwindAliases,
-    'Tailwind aliases',
-  )
   await patchCssFiles(
     await collectThemeCssFiles(themesDir),
     applyThemeAliases,

@@ -1,7 +1,12 @@
 {
   "$schema": "./node_modules/@digdir/designsystemet/dist/config.schema.json",
-  "outDir": "./design-tokens",
-  "clean": true,
+  "output": [
+    {
+      "type": "design-tokens",
+      "dir": "./design-tokens",
+      "cleanDir": true
+    }
+  ],
   "themes": {
     "ksdigital": {
       "colors": {
