@@ -1,3 +1,13 @@
+## 0.0.1-alpha.87
+
+### 🚀 Features
+
+- update `@digdir/designsystem` to 1.25.0 ([#433](https://github.com/ks-no/designsystem/pull/433))
+
+### ❤️ Thank You
+
+- stianmorsund
+
 ## 0.0.1-alpha.86
 
 ### 🚀 Features
