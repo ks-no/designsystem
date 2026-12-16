@@ -1,0 +1,16 @@
+{
+  "$schema": "./node_modules/@digdir/designsystemet/dist/config.schema.json",
+  "output": [
+    {
+      "type": "css",
+      "dir": "./packages/themes/src/themes",
+      "tokensDir": "./design-tokens",
+      "tailwind": "v4"
+    },
+    {
+      "type": "types",
+      "dir": "./packages/themes/src/themes",
+      "tokensDir": "./design-tokens"
+    }
+  ]
+}
