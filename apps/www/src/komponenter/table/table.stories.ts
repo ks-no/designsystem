@@ -129,12 +129,54 @@ export const EkspanderbareRader: Story = {
   name: 'Ekspanderbare rader',
   parameters: { snippets: examples.expandable },
 }
+
+const alertClick = (event: Event) => {
+  const button = (event.target as Element).closest('button[id^="soker-"]')
+  if (button) alert(`Rad ${button.textContent?.trim()} ble klikket`)
+}
+
+const withAlert: Story['render'] = (args, context) =>
+  html`<div style="display: contents" @click=${alertClick}>
+    ${renderExample(args, context)}
+  </div>`
+
+export const RadMedHandling: Story = {
+  name: 'Rad med handling',
+  parameters: { snippets: examples.clickableRows },
+  render: withAlert,
+}
+
+/** "Velg alle" checks every row; checking rows updates "Velg alle". */
+const selectAll = (event: Event) => {
+  const box = event.target
+  if (!(box instanceof HTMLInputElement) || box.type !== 'checkbox') return
+  const table = box.closest('table')
+  if (!table) return
+  const all = table.querySelector<HTMLInputElement>(
+    'thead input[type=checkbox]',
+  )
+  const rows = [
+    ...table.querySelectorAll<HTMLInputElement>('tbody input[type=checkbox]'),
+  ]
+  if (!all) return
+  if (box === all) {
+    for (const row of rows) row.checked = all.checked
+    return
+  }
+  const checked = rows.filter((row) => row.checked).length
+  all.checked = checked === rows.length
+  all.indeterminate = checked > 0 && checked < rows.length
+}
+
+export const Checkbox: Story = {
+  parameters: { snippets: examples.checkbox },
+  render: (args, context) =>
+    html`<div style="display: contents" @change=${selectAll}>
+      ${renderExample(args, context)}
+    </div>`,
+}
 export const Tall: Story = {
   parameters: { snippets: examples.numbers },
-}
-export const MedSkjemaelementer: Story = {
-  name: 'Med skjemaelementer',
-  parameters: { snippets: examples.formElements },
 }
 export const LikeBredeKolonner: Story = {
   name: 'Like brede kolonner',

@@ -4,6 +4,8 @@ import {
   Component,
   input,
 } from '@angular/core'
+// Clickable rows (data-clickdelegatefor)
+import '@digdir/designsystemet-web/clickdelegatefor'
 // Expandable rows support
 import '@ks-digital/designsystem-web/table'
 

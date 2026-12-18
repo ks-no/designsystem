@@ -32,6 +32,22 @@ etter, i én celle med `colspan`.
 <Canvas of={TableStories.EkspanderbareRader} />
 <CodeBlock of={TableStories.EkspanderbareRader} hideImports />
 
+## Rad med handling
+
+Legg en knapp, lenke eller checkbox i raden, og sett `data-clickdelegatefor` på `tr` med
+elementets `id`. Et klikk hvor som helst i raden klikker da på elementet.
+
+Knappen er fortsatt det som nås med tastatur og skjermleser, så teksten må gi mening
+alene. Skal raden føre til en egen side, bruk en lenke i stedet for en knapp.
+
+<Canvas of={TableStories.RadMedHandling} />
+<CodeBlock of={TableStories.RadMedHandling} hideImports />
+
+## Checkbox
+
+<Canvas of={TableStories.Checkbox} />
+<CodeBlock of={TableStories.Checkbox} hideImports />
+
 ## Tall
 
 Høyrejuster kolonner med tall, slik at sifrene står under hverandre. Med
@@ -39,14 +55,6 @@ Høyrejuster kolonner med tall, slik at sifrene står under hverandre. Med
 
 <Canvas of={TableStories.Tall} />
 <CodeBlock of={TableStories.Tall} hideImports />
-
-## Med skjemaelementer
-
-Skjemaelementer i en tabell har sjelden en synlig ledetekst. Gi dem en `aria-label`
-som sier hvilken rad de gjelder.
-
-<Canvas of={TableStories.MedSkjemaelementer} />
-<CodeBlock of={TableStories.MedSkjemaelementer} hideImports />
 
 ## Like brede kolonner
 

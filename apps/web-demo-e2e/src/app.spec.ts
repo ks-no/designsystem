@@ -22,6 +22,7 @@ const sections = [
   'System Banner Long Text',
   'System Banner Narrow',
   'Table Expandable',
+  'Table Clickable Rows',
 ]
 
 for (const title of sections) {
@@ -35,3 +36,14 @@ for (const title of sections) {
     )
   })
 }
+
+test('Table Clickable Rows Hover — visual snapshot', async ({ page }) => {
+  const section = page
+    .locator('section')
+    .filter({ has: page.locator('h2:text-is("Table Clickable Rows")') })
+
+  // The second row of the first table is highlighted
+  await section.locator('tbody tr').nth(1).locator('td').nth(2).hover()
+
+  await expect(section).toHaveScreenshot('table-clickable-rows-hover.png')
+})

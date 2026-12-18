@@ -96,4 +96,53 @@
     + tr:has(> td[colspan]:only-child) {
     display: none;
   }
+
+  /**
+   * Clickable rows: data-clickdelegatefor on the row clicks the button, link or
+   * checkbox in it. The clickdelegatefor script puts .:click-delegate-hover on
+   * the target while the pointer is where a click would reach it, so the row
+   * only looks clickable then: not when the target is disabled or read-only, or
+   * the pointer is over another interactive element. The row is not highlighted
+   * while the pointer is over a cell with its own data-clickdelegatefor, like
+   * one around an action button, since a click there goes to that cell's target
+   * instead.
+   *
+   * TODO: Use [data-clickdelegate-hover] instead of .:click-delegate-hover when
+   * we update to Designsystemet 1.26.0
+   * (https://github.com/digdir/designsystemet/pull/5735)
+   */
+  .ds-table > tbody > tr[data-clickdelegatefor]:has(.\:click-delegate-hover) {
+    cursor: pointer;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .ds-table
+      > tbody
+      > tr[data-clickdelegatefor]:hover:has(.\:click-delegate-hover):not(
+        :has([data-clickdelegatefor]:hover)
+      )
+      > :is(th, td) {
+      background: var(--dsc-table-background--hover);
+    }
+
+    /* A cell with its own data-clickdelegatefor, like one around a menu button:
+       the button looks hovered while the pointer is anywhere in the cell. Not
+       while it is pressed or disabled, so Designsystemet's own styles for those
+       states still apply (the states are the same as in its button.css). */
+    .ds-table
+      > tbody
+      > tr
+      > [data-clickdelegatefor]
+      .ds-button.\:click-delegate-hover:not(
+        :active,
+        :disabled,
+        [aria-disabled='true'],
+        [readonly],
+        [aria-readonly='true'],
+        label:has(input[readonly])
+      ) {
+      background: var(--dsc-button-background--hover);
+      color: var(--dsc-button-color--hover);
+    }
+  }
 }

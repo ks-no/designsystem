@@ -449,6 +449,116 @@
           </tbody>
         </table>
       </section>
+      <section>
+        <h2 class="ds-heading" data-size="sm">Table Clickable Rows</h2>
+        <table class="ds-table">
+          <thead>
+            <tr>
+              <th>Navn</th>
+              <th>Søknad</th>
+              <th>Mottatt</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-clickdelegatefor="soker-kari-nordmann">
+              <td>
+                <button class="ds-link" type="button" id="soker-kari-nordmann">
+                  Kari Nordmann
+                </button>
+              </td>
+              <td>Byggesøknad</td>
+              <td>04.03.2024</td>
+              <td>Under behandling</td>
+            </tr>
+            <tr data-clickdelegatefor="soker-per-hansen">
+              <td>
+                <button class="ds-link" type="button" id="soker-per-hansen">
+                  Per Hansen
+                </button>
+              </td>
+              <td>Barnehageplass</td>
+              <td>05.03.2024</td>
+              <td>Godkjent</td>
+            </tr>
+            <tr data-clickdelegatefor="soker-aisha-khan">
+              <td>
+                <button class="ds-link" type="button" id="soker-aisha-khan">
+                  Aisha Khan
+                </button>
+              </td>
+              <td>Skjenkebevilling</td>
+              <td>11.03.2024</td>
+              <td>Venter på vedlegg</td>
+            </tr>
+          </tbody>
+        </table>
+        <table class="ds-table">
+          <thead>
+            <tr>
+              <th>
+                <ds-field class="ds-field" data-clickdelegatefor="velg-alle">
+                  <input
+                    class="ds-input"
+                    type="checkbox"
+                    id="velg-alle"
+                    aria-label="Velg alle"
+                  />
+                </ds-field>
+              </th>
+              <th>Navn</th>
+              <th>Søknad</th>
+              <th>Mottatt</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-clickdelegatefor="velg-kari-nordmann">
+              <td>
+                <input
+                  class="ds-input"
+                  type="checkbox"
+                  id="velg-kari-nordmann"
+                  aria-label="Velg Kari Nordmann"
+                  checked
+                />
+              </td>
+              <td>Kari Nordmann</td>
+              <td>Byggesøknad</td>
+              <td>04.03.2024</td>
+              <td>Under behandling</td>
+            </tr>
+            <tr data-clickdelegatefor="velg-per-hansen">
+              <td>
+                <input
+                  class="ds-input"
+                  type="checkbox"
+                  id="velg-per-hansen"
+                  aria-label="Velg Per Hansen"
+                />
+              </td>
+              <td>Per Hansen</td>
+              <td>Barnehageplass</td>
+              <td>05.03.2024</td>
+              <td>Godkjent</td>
+            </tr>
+            <tr data-clickdelegatefor="velg-aisha-khan">
+              <td>
+                <input
+                  class="ds-input"
+                  type="checkbox"
+                  id="velg-aisha-khan"
+                  aria-label="Velg Aisha Khan"
+                />
+              </td>
+              <td>Aisha Khan</td>
+              <td>Skjenkebevilling</td>
+              <td>11.03.2024</td>
+              <td>Venter på vedlegg</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
     </main>
     <script type="module" src="/src/main.ts"></script>
   </body>

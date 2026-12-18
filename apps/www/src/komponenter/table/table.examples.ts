@@ -5,9 +5,10 @@ import type {
 } from '@internal/storybook/snippets'
 
 export const imports: Imports = {
-  angular: `import { Input } from '@ks-digital/designsystem-angular/forms'
+  angular: `import '@ks-digital/designsystem-web'
+import { Field, Input } from '@ks-digital/designsystem-angular/forms'
 import { Table, TableHeaderCell } from '@ks-digital/designsystem-angular/table'`,
-  react: `import { Input, Table } from '@ks-digital/designsystem-react'`,
+  react: `import { Field, Input, Link, Table } from '@ks-digital/designsystem-react'`,
 }
 
 export const preview: Snippets = {
@@ -493,6 +494,307 @@ export const expandable: HtmlSnippets = {
 </table>`,
 }
 
+export const clickableRows: Snippets = {
+  html: `<table class="ds-table">
+  <thead>
+    <tr>
+      <th>Navn</th>
+      <th>Søknad</th>
+      <th>Mottatt</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr data-clickdelegatefor="soker-kari-nordmann">
+      <td>
+        <button class="ds-link" type="button" id="soker-kari-nordmann">
+          Kari Nordmann
+        </button>
+      </td>
+      <td>Byggesøknad</td>
+      <td>04.03.2024</td>
+      <td>Under behandling</td>
+    </tr>
+    <tr data-clickdelegatefor="soker-per-hansen">
+      <td>
+        <button class="ds-link" type="button" id="soker-per-hansen">
+          Per Hansen
+        </button>
+      </td>
+      <td>Barnehageplass</td>
+      <td>05.03.2024</td>
+      <td>Godkjent</td>
+    </tr>
+    <tr data-clickdelegatefor="soker-aisha-khan">
+      <td>
+        <button class="ds-link" type="button" id="soker-aisha-khan">
+          Aisha Khan
+        </button>
+      </td>
+      <td>Skjenkebevilling</td>
+      <td>11.03.2024</td>
+      <td>Venter på vedlegg</td>
+    </tr>
+  </tbody>
+</table>`,
+  angular: `<table ksd-table>
+  <thead>
+    <tr>
+      <th>Navn</th>
+      <th>Søknad</th>
+      <th>Mottatt</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr data-clickdelegatefor="soker-kari-nordmann">
+      <td>
+        <button class="ds-link" type="button" id="soker-kari-nordmann">
+          Kari Nordmann
+        </button>
+      </td>
+      <td>Byggesøknad</td>
+      <td>04.03.2024</td>
+      <td>Under behandling</td>
+    </tr>
+    <tr data-clickdelegatefor="soker-per-hansen">
+      <td>
+        <button class="ds-link" type="button" id="soker-per-hansen">
+          Per Hansen
+        </button>
+      </td>
+      <td>Barnehageplass</td>
+      <td>05.03.2024</td>
+      <td>Godkjent</td>
+    </tr>
+    <tr data-clickdelegatefor="soker-aisha-khan">
+      <td>
+        <button class="ds-link" type="button" id="soker-aisha-khan">
+          Aisha Khan
+        </button>
+      </td>
+      <td>Skjenkebevilling</td>
+      <td>11.03.2024</td>
+      <td>Venter på vedlegg</td>
+    </tr>
+  </tbody>
+</table>`,
+  react: `<Table>
+  <Table.Head>
+    <Table.Row>
+      <Table.HeaderCell>Navn</Table.HeaderCell>
+      <Table.HeaderCell>Søknad</Table.HeaderCell>
+      <Table.HeaderCell>Mottatt</Table.HeaderCell>
+      <Table.HeaderCell>Status</Table.HeaderCell>
+    </Table.Row>
+  </Table.Head>
+  <Table.Body>
+    <Table.Row data-clickdelegatefor="soker-kari-nordmann">
+      <Table.Cell>
+        <Link asChild>
+          <button type="button" id="soker-kari-nordmann">
+            Kari Nordmann
+          </button>
+        </Link>
+      </Table.Cell>
+      <Table.Cell>Byggesøknad</Table.Cell>
+      <Table.Cell>04.03.2024</Table.Cell>
+      <Table.Cell>Under behandling</Table.Cell>
+    </Table.Row>
+    <Table.Row data-clickdelegatefor="soker-per-hansen">
+      <Table.Cell>
+        <Link asChild>
+          <button type="button" id="soker-per-hansen">
+            Per Hansen
+          </button>
+        </Link>
+      </Table.Cell>
+      <Table.Cell>Barnehageplass</Table.Cell>
+      <Table.Cell>05.03.2024</Table.Cell>
+      <Table.Cell>Godkjent</Table.Cell>
+    </Table.Row>
+    <Table.Row data-clickdelegatefor="soker-aisha-khan">
+      <Table.Cell>
+        <Link asChild>
+          <button type="button" id="soker-aisha-khan">
+            Aisha Khan
+          </button>
+        </Link>
+      </Table.Cell>
+      <Table.Cell>Skjenkebevilling</Table.Cell>
+      <Table.Cell>11.03.2024</Table.Cell>
+      <Table.Cell>Venter på vedlegg</Table.Cell>
+    </Table.Row>
+  </Table.Body>
+</Table>`,
+}
+
+export const checkbox: Snippets = {
+  html: `<!-- Huk av eller fjern alle radene når brukeren klikker «Velg alle» -->
+<table class="ds-table">
+  <thead>
+    <tr>
+      <th>
+        <ds-field class="ds-field" data-clickdelegatefor="velg-alle">
+          <input class="ds-input" type="checkbox" id="velg-alle" aria-label="Velg alle" />
+        </ds-field>
+      </th>
+      <th>Navn</th>
+      <th>Søknad</th>
+      <th>Mottatt</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr data-clickdelegatefor="velg-kari-nordmann">
+      <td>
+        <input
+          class="ds-input"
+          type="checkbox"
+          id="velg-kari-nordmann"
+          aria-label="Velg Kari Nordmann"
+        />
+      </td>
+      <td>Kari Nordmann</td>
+      <td>Byggesøknad</td>
+      <td>04.03.2024</td>
+      <td>Under behandling</td>
+    </tr>
+    <tr data-clickdelegatefor="velg-per-hansen">
+      <td>
+        <input
+          class="ds-input"
+          type="checkbox"
+          id="velg-per-hansen"
+          aria-label="Velg Per Hansen"
+        />
+      </td>
+      <td>Per Hansen</td>
+      <td>Barnehageplass</td>
+      <td>05.03.2024</td>
+      <td>Godkjent</td>
+    </tr>
+    <tr data-clickdelegatefor="velg-aisha-khan">
+      <td>
+        <input
+          class="ds-input"
+          type="checkbox"
+          id="velg-aisha-khan"
+          aria-label="Velg Aisha Khan"
+        />
+      </td>
+      <td>Aisha Khan</td>
+      <td>Skjenkebevilling</td>
+      <td>11.03.2024</td>
+      <td>Venter på vedlegg</td>
+    </tr>
+  </tbody>
+</table>`,
+  angular: `<table ksd-table>
+  <thead>
+    <tr>
+      <th>
+        <ksd-field data-clickdelegatefor="velg-alle">
+          <input ksd-input type="checkbox" id="velg-alle" aria-label="Velg alle" />
+        </ksd-field>
+      </th>
+      <th>Navn</th>
+      <th>Søknad</th>
+      <th>Mottatt</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr data-clickdelegatefor="velg-kari-nordmann">
+      <td>
+        <input
+          ksd-input
+          type="checkbox"
+          id="velg-kari-nordmann"
+          aria-label="Velg Kari Nordmann"
+        />
+      </td>
+      <td>Kari Nordmann</td>
+      <td>Byggesøknad</td>
+      <td>04.03.2024</td>
+      <td>Under behandling</td>
+    </tr>
+    <tr data-clickdelegatefor="velg-per-hansen">
+      <td>
+        <input
+          ksd-input
+          type="checkbox"
+          id="velg-per-hansen"
+          aria-label="Velg Per Hansen"
+        />
+      </td>
+      <td>Per Hansen</td>
+      <td>Barnehageplass</td>
+      <td>05.03.2024</td>
+      <td>Godkjent</td>
+    </tr>
+    <tr data-clickdelegatefor="velg-aisha-khan">
+      <td>
+        <input
+          ksd-input
+          type="checkbox"
+          id="velg-aisha-khan"
+          aria-label="Velg Aisha Khan"
+        />
+      </td>
+      <td>Aisha Khan</td>
+      <td>Skjenkebevilling</td>
+      <td>11.03.2024</td>
+      <td>Venter på vedlegg</td>
+    </tr>
+  </tbody>
+</table>`,
+  react: `<Table>
+  <Table.Head>
+    <Table.Row>
+      <Table.HeaderCell>
+        <Field data-clickdelegatefor="velg-alle">
+          <Input type="checkbox" id="velg-alle" aria-label="Velg alle" />
+        </Field>
+      </Table.HeaderCell>
+      <Table.HeaderCell>Navn</Table.HeaderCell>
+      <Table.HeaderCell>Søknad</Table.HeaderCell>
+      <Table.HeaderCell>Mottatt</Table.HeaderCell>
+      <Table.HeaderCell>Status</Table.HeaderCell>
+    </Table.Row>
+  </Table.Head>
+  <Table.Body>
+    <Table.Row data-clickdelegatefor="velg-kari-nordmann">
+      <Table.Cell>
+        <Input type="checkbox" id="velg-kari-nordmann" aria-label="Velg Kari Nordmann" />
+      </Table.Cell>
+      <Table.Cell>Kari Nordmann</Table.Cell>
+      <Table.Cell>Byggesøknad</Table.Cell>
+      <Table.Cell>04.03.2024</Table.Cell>
+      <Table.Cell>Under behandling</Table.Cell>
+    </Table.Row>
+    <Table.Row data-clickdelegatefor="velg-per-hansen">
+      <Table.Cell>
+        <Input type="checkbox" id="velg-per-hansen" aria-label="Velg Per Hansen" />
+      </Table.Cell>
+      <Table.Cell>Per Hansen</Table.Cell>
+      <Table.Cell>Barnehageplass</Table.Cell>
+      <Table.Cell>05.03.2024</Table.Cell>
+      <Table.Cell>Godkjent</Table.Cell>
+    </Table.Row>
+    <Table.Row data-clickdelegatefor="velg-aisha-khan">
+      <Table.Cell>
+        <Input type="checkbox" id="velg-aisha-khan" aria-label="Velg Aisha Khan" />
+      </Table.Cell>
+      <Table.Cell>Aisha Khan</Table.Cell>
+      <Table.Cell>Skjenkebevilling</Table.Cell>
+      <Table.Cell>11.03.2024</Table.Cell>
+      <Table.Cell>Venter på vedlegg</Table.Cell>
+    </Table.Row>
+  </Table.Body>
+</Table>`,
+}
+
 export const numbers: Snippets = {
   html: `<table class="ds-table" style="font-variant-numeric: tabular-nums">
   <caption>Søknader mottatt per måned</caption>
@@ -595,171 +897,6 @@ export const numbers: Snippets = {
       <Table.Cell style={{ textAlign: 'right' }}>3 870</Table.Cell>
     </Table.Row>
   </Table.Foot>
-</Table>`,
-}
-
-export const formElements: Snippets = {
-  html: `<table class="ds-table">
-  <thead>
-    <tr>
-      <th>
-        <input class="ds-input" type="checkbox" aria-label="Velg alle søknader" />
-      </th>
-      <th>Saksnummer</th>
-      <th>Søknad</th>
-      <th>Kommentar</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>
-        <input class="ds-input" type="checkbox" aria-label="Velg sak 2024/1187" />
-      </td>
-      <td>2024/1187</td>
-      <td>Byggesøknad</td>
-      <td>
-        <input
-          class="ds-input"
-          type="text"
-          data-size="sm"
-          aria-label="Kommentar til sak 2024/1187"
-        />
-      </td>
-    </tr>
-    <tr>
-      <td>
-        <input class="ds-input" type="checkbox" aria-label="Velg sak 2024/1203" />
-      </td>
-      <td>2024/1203</td>
-      <td>Barnehageplass</td>
-      <td>
-        <input
-          class="ds-input"
-          type="text"
-          data-size="sm"
-          aria-label="Kommentar til sak 2024/1203"
-        />
-      </td>
-    </tr>
-    <tr>
-      <td>
-        <input class="ds-input" type="checkbox" aria-label="Velg sak 2024/1240" />
-      </td>
-      <td>2024/1240</td>
-      <td>Skjenkebevilling</td>
-      <td>
-        <input
-          class="ds-input"
-          type="text"
-          data-size="sm"
-          aria-label="Kommentar til sak 2024/1240"
-        />
-      </td>
-    </tr>
-  </tbody>
-</table>`,
-  angular: `<table ksd-table>
-  <thead>
-    <tr>
-      <th>
-        <input ksd-input type="checkbox" aria-label="Velg alle søknader" />
-      </th>
-      <th>Saksnummer</th>
-      <th>Søknad</th>
-      <th>Kommentar</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>
-        <input ksd-input type="checkbox" aria-label="Velg sak 2024/1187" />
-      </td>
-      <td>2024/1187</td>
-      <td>Byggesøknad</td>
-      <td>
-        <input
-          ksd-input
-          type="text"
-          data-size="sm"
-          aria-label="Kommentar til sak 2024/1187"
-        />
-      </td>
-    </tr>
-    <tr>
-      <td>
-        <input ksd-input type="checkbox" aria-label="Velg sak 2024/1203" />
-      </td>
-      <td>2024/1203</td>
-      <td>Barnehageplass</td>
-      <td>
-        <input
-          ksd-input
-          type="text"
-          data-size="sm"
-          aria-label="Kommentar til sak 2024/1203"
-        />
-      </td>
-    </tr>
-    <tr>
-      <td>
-        <input ksd-input type="checkbox" aria-label="Velg sak 2024/1240" />
-      </td>
-      <td>2024/1240</td>
-      <td>Skjenkebevilling</td>
-      <td>
-        <input
-          ksd-input
-          type="text"
-          data-size="sm"
-          aria-label="Kommentar til sak 2024/1240"
-        />
-      </td>
-    </tr>
-  </tbody>
-</table>`,
-  react: `<Table>
-  <Table.Head>
-    <Table.Row>
-      <Table.HeaderCell>
-        <Input type="checkbox" aria-label="Velg alle søknader" />
-      </Table.HeaderCell>
-      <Table.HeaderCell>Saksnummer</Table.HeaderCell>
-      <Table.HeaderCell>Søknad</Table.HeaderCell>
-      <Table.HeaderCell>Kommentar</Table.HeaderCell>
-    </Table.Row>
-  </Table.Head>
-  <Table.Body>
-    <Table.Row>
-      <Table.Cell>
-        <Input type="checkbox" aria-label="Velg sak 2024/1187" />
-      </Table.Cell>
-      <Table.Cell>2024/1187</Table.Cell>
-      <Table.Cell>Byggesøknad</Table.Cell>
-      <Table.Cell>
-        <Input data-size="sm" aria-label="Kommentar til sak 2024/1187" />
-      </Table.Cell>
-    </Table.Row>
-    <Table.Row>
-      <Table.Cell>
-        <Input type="checkbox" aria-label="Velg sak 2024/1203" />
-      </Table.Cell>
-      <Table.Cell>2024/1203</Table.Cell>
-      <Table.Cell>Barnehageplass</Table.Cell>
-      <Table.Cell>
-        <Input data-size="sm" aria-label="Kommentar til sak 2024/1203" />
-      </Table.Cell>
-    </Table.Row>
-    <Table.Row>
-      <Table.Cell>
-        <Input type="checkbox" aria-label="Velg sak 2024/1240" />
-      </Table.Cell>
-      <Table.Cell>2024/1240</Table.Cell>
-      <Table.Cell>Skjenkebevilling</Table.Cell>
-      <Table.Cell>
-        <Input data-size="sm" aria-label="Kommentar til sak 2024/1240" />
-      </Table.Cell>
-    </Table.Row>
-  </Table.Body>
 </Table>`,
 }
 
