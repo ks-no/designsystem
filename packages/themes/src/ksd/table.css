@@ -117,7 +117,10 @@
 
     /* A cell with its own data-clickdelegatefor, like one around a menu button:
        the button looks hovered while the pointer is anywhere in the cell. The
-       clickdelegatefor script puts .:click-delegate-hover on the target. */
+       clickdelegatefor script puts .:click-delegate-hover on the target.
+
+       TODO: Change class to data-clickdelegate-hover when 1.26.0 (https://github.com/digdir/designsystemet/pull/5735) 
+       */
     .ds-table
       > tbody
       > tr

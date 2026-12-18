@@ -32,34 +32,21 @@ etter, i én celle med `colspan`.
 <Canvas of={TableStories.EkspanderbareRader} />
 <CodeBlock of={TableStories.EkspanderbareRader} hideImports />
 
-## Klikkbare rader
+## Rad med handling
 
-Når et klikk på raden skal gjøre noe, for eksempel åpne saken i et panel, kan hele raden
-være klikkbar. Legg en knapp i raden, og sett `data-clickdelegatefor` på `tr` med
-knappens `id`. Et klikk hvor som helst i raden klikker da knappen.
+Legg en knapp, lenke eller checkbox i raden, og sett `data-clickdelegatefor` på `tr` med
+elementets `id`. Et klikk hvor som helst i raden klikker da på elementet.
 
 Knappen er fortsatt det som nås med tastatur og skjermleser, så teksten må gi mening
 alene. Skal raden føre til en egen side, bruk en lenke i stedet for en knapp.
 
-<Canvas of={TableStories.KlikkbareRader} />
-<CodeBlock of={TableStories.KlikkbareRader} hideImports />
+<Canvas of={TableStories.RadMedHandling} />
+<CodeBlock of={TableStories.RadMedHandling} hideImports />
 
-## Klikkbare rader med handling
+## Checkbox
 
-En klikkbar rad kan også ha egne handlinger, for eksempel en meny helt til høyre.
-Knapper og andre interaktive elementer i raden, også innholdet i en `ds-dropdown`, får
-klikket selv, og utløser ikke radens knapp.
-
-Sett også `data-clickdelegatefor` på cellen rundt menyknappen, med knappens `id`. Den
-nærmeste `data-clickdelegatefor` vinner, så et klikk ved siden av menyknappen åpner
-menyen i stedet for å klikke raden. Knappen får da også hover-effekten når pekeren er
-ved siden av den, så det er tydelig hva et klikk der treffer.
-
-Gi menyknappen en `data-tooltip` som sier hvilken rad den gjelder. Den blir også
-knappens `aria-label`.
-
-<Canvas of={TableStories.KlikkbareRaderMedHandling} />
-<CodeBlock of={TableStories.KlikkbareRaderMedHandling} hideImports />
+<Canvas of={TableStories.Checkbox} />
+<CodeBlock of={TableStories.Checkbox} hideImports />
 
 ## Tall
 
@@ -68,14 +55,6 @@ Høyrejuster kolonner med tall, slik at sifrene står under hverandre. Med
 
 <Canvas of={TableStories.Tall} />
 <CodeBlock of={TableStories.Tall} hideImports />
-
-## Med skjemaelementer
-
-Skjemaelementer i en tabell har sjelden en synlig ledetekst. Gi dem en `aria-label`
-som sier hvilken rad de gjelder.
-
-<Canvas of={TableStories.MedSkjemaelementer} />
-<CodeBlock of={TableStories.MedSkjemaelementer} hideImports />
 
 ## Like brede kolonner
 

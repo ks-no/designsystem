@@ -42,7 +42,7 @@ test('Table Clickable Rows Hover — visual snapshot', async ({ page }) => {
     .locator('section')
     .filter({ has: page.locator('h2:text-is("Table Clickable Rows")') })
 
-  // The second row is highlighted; hovering the action cell would not highlight it
+  // The second row of the first table is highlighted
   await section.locator('tbody tr').nth(1).locator('td').nth(2).hover()
 
   await expect(section).toHaveScreenshot('table-clickable-rows-hover.png')
